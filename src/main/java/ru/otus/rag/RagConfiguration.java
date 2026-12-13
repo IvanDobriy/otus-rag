@@ -16,8 +16,20 @@ class RagConfiguration {
     @Bean
     Search search(ObjectMapper mapper, RagApplication.Settings settings,
                   RagApplication.EmbeddingSettings embedding,
-                  @Value("${rag.csv-labels}") boolean csvLabels) throws IOException {
-        var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars());
+                  @Value("${rag.csv-labels}") boolean csvLabels,
+                  @Value("${rag.csv-aliases}") boolean csvAliases) throws IOException {
+        CsvAliasGenerator aliases = null;
+        String aliasKey = "";
+        if (settings.ranking() == Search.Ranking.BM25 && csvLabels && csvAliases) {
+            aliases = new CsvAliasGenerator(mapper, chatBuilder(settings)
+                    .maxTokens(900)
+                    .timeout(Duration.ofSeconds(60))
+                    .responseFormat("json_object")
+                    .build());
+            aliasKey = CsvAliasGenerator.VERSION + ":" + settings.model();
+        }
+        var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars(),
+                aliases, aliasKey);
         VectorIndex vectors = null;
         if (settings.ranking() == Search.Ranking.EMBEDDING) {
             var model = OpenAiEmbeddingModel.builder()
@@ -38,18 +50,29 @@ class RagConfiguration {
     }
 
     @Bean
-    ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener) {
+    FollowUpSearch followUpSearch(RagApplication.Settings settings, ModelUsageListener listener,
+                                  @Value("${rag.follow-up}") boolean enabled) {
+        ChatModel planner = enabled && settings.ranking() == Search.Ranking.BM25
+                ? chatBuilder(settings).maxTokens(80).timeout(Duration.ofSeconds(20)).listeners(listener).build()
+                : null;
+        return new FollowUpSearch(planner);
+    }
+
+    @Bean
+    ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener,
+                       @Value("${rag.follow-up}") boolean followUp) {
+        int timeout = followUp && settings.ranking() == Search.Ranking.BM25 ? 270 : 285;
+        return chatBuilder(settings).maxTokens(250).timeout(Duration.ofSeconds(timeout)).listeners(listener).build();
+    }
+
+    private static OpenAiChatModel.OpenAiChatModelBuilder chatBuilder(RagApplication.Settings settings) {
         return OpenAiChatModel.builder()
                 .baseUrl(openAiUrl(settings.baseUrl()))
                 .apiKey("ollama")
                 .modelName(settings.model())
-                .maxTokens(250)
                 .temperature(0.0)
                 .maxRetries(0)
-                .timeout(Duration.ofSeconds(285))
-                .customParameters(Map.of("think", false))
-                .listeners(listener)
-                .build();
+                .customParameters(Map.of("think", false));
     }
 
     private static String openAiUrl(String baseUrl) {

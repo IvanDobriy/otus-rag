@@ -1,8 +1,11 @@
 package ru.otus.rag;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.request.ResponseFormat;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -34,14 +37,18 @@ class AnswerService {
     private final ModelUsageListener listener;
     private final QueryLog log;
     private final int limit;
+    private final FollowUpSearch followUp;
+    private final ObjectMapper mapper;
 
     AnswerService(Search search, ChatModel model, ModelUsageListener listener, QueryLog log,
-                  RagApplication.Settings settings) {
+                  RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper) {
         this.search = search;
         this.model = model;
         this.listener = listener;
         this.log = log;
         this.limit = settings.maxResults();
+        this.followUp = followUp;
+        this.mapper = mapper;
     }
 
     String answer(String question, boolean grep) {
@@ -54,6 +61,10 @@ class AnswerService {
         String answer = "Не удалось получить ответ от модели";
         try {
             var result = search.find(question, limit, grep);
+            var kind = followUp.kind(result, grep);
+            if (kind != FollowUpSearch.Kind.NONE) {
+                result = followUp.expand(search, result, limit, kind);
+            }
             found = result.hits();
             queries = result.queries();
             StringBuilder prompt = new StringBuilder("Вопрос или фрагменты письма с вопросом:\n")
@@ -73,8 +84,16 @@ class AnswerService {
                 return answer;
             }
 
-            var response = model.chat(SystemMessage.from(INSTRUCTIONS), UserMessage.from(prompt.toString()));
-            String generated = response.aiMessage().text().strip();
+            String instructions = kind == FollowUpSearch.Kind.NONE ? INSTRUCTIONS : LinkedEvidence.instructions(kind);
+            var request = ChatRequest.builder()
+                    .messages(SystemMessage.from(instructions), UserMessage.from(prompt.toString()));
+            if (kind != FollowUpSearch.Kind.NONE) {
+                request.responseFormat(ResponseFormat.JSON);
+            }
+            String generated = model.chat(request.build()).aiMessage().text().strip();
+            if (kind != FollowUpSearch.Kind.NONE) {
+                generated = LinkedEvidence.answer(mapper, kind, generated, context);
+            }
             if (generated.isBlank() || generated.startsWith(NO_ANSWER)) {
                 answer = NO_ANSWER;
                 return answer;

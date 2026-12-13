@@ -62,6 +62,11 @@ final class Search {
     }
 
     Result find(String question, int limit, boolean grep) {
+        return find(question, limit, grep, "");
+    }
+
+    Result find(String question, int limit, boolean grep, String requiredText) {
+        Set<String> requiredTerms = new LinkedHashSet<>(words(requiredText, stemming));
         List<String> parts = new ArrayList<>(DocumentIndex.split(question, 2500, 250));
         int windows = parts.size();
         if (windows > 1) {
@@ -96,6 +101,9 @@ final class Search {
                 }
             } else {
                 for (var document : documents) {
+                    if (!document.terms().counts().keySet().containsAll(requiredTerms)) {
+                        continue;
+                    }
                     double score = score(document, terms) / normalization * weight;
                     if (score > 0) {
                         offer(candidates, document.passage(), i, score);

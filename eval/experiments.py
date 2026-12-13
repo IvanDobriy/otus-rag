@@ -21,6 +21,10 @@ VARIANTS = {
                         "RAG_QUESTION_BOOST": "2.0"},
     "bm25-csv-labels": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                         "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true"},
+    "bm25-csv-aliases": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
+                         "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_CSV_ALIASES": "true"},
+    "bm25-csv-follow-up": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
+                           "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true"},
     "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                   "RAG_QUESTION_BOOST": "2.0"},
 }
@@ -69,12 +73,14 @@ def run(args):
             if variant == "grep":
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
-            env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false")
+            env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false")
             env.setdefault("EMBEDDING_BASE_URL", args.ollama)
             env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,
                        SERVER_PORT=str(args.app_port), RAG_CHUNK_CHARS="1100",
                        DOCS_DIR="docs", INDEX_FILE="index/chunks.json", QUERY_LOG="logs/queries.jsonl")
+            if variant == "bm25-csv-aliases":
+                env["INDEX_FILE"] = "index/chunks-csv-aliases.json"
             app = subprocess.Popen(["java", "-jar", str(args.jar.resolve())], cwd=ROOT, env=env)
             try:
                 url = f"http://127.0.0.1:{args.app_port}/ask"

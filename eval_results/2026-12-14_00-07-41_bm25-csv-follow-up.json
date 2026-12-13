@@ -1,0 +1,39 @@
+{
+ "name": "bm25-csv-follow-up",
+ "date": "2026-12-14 00:07",
+ "model": "qwen3:4b-instruct",
+ "baseline": false,
+ "questions": "questions.jsonl",
+ "summary": {
+  "correct": 50,
+  "search": 100,
+  "seconds": 28.1,
+  "tokens": 3337
+ },
+ "rows": [
+  {
+   "id": "Q9",
+   "type": "M",
+   "ok": false,
+   "search": 1.0,
+   "seconds": 27.4,
+   "question": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+   "expected": "Борис Германович Эллипсов (директор 1998–2015), родился в 1947 г. Запуск состоялся 8 апреля 2011 г.",
+   "answer": "В документах нет ответа",
+   "logged": true,
+   "error": null
+  },
+  {
+   "id": "Q11",
+   "type": "M",
+   "ok": true,
+   "search": 1.0,
+   "seconds": 28.9,
+   "question": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+   "expected": "75 лет (родилась 8.12.1902, первый свет 17.10.1978)",
+   "answer": "На дату события возраст составлял 75 лет.\n\nИсточники\n- 07_dannye/hronologiya.csv\n- 08_specifikacii/otrezok-3_pasport.md",
+   "logged": true,
+   "error": null
+  }
+ ]
+}

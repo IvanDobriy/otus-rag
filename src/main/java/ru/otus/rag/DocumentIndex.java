@@ -18,7 +18,7 @@ import java.util.function.BiFunction;
 
 final class DocumentIndex {
     private static final Set<String> EXTENSIONS = Set.of("md", "txt", "csv", "json", "yaml", "yml");
-    private static final int SCHEMA = 3;
+    private static final int SCHEMA = 4;
 
     record Entry(String sha256, List<CachedChunk> chunks) {}
     record SearchCopy(String sourceText, String searchText, Search.Terms exact, Search.Terms stemmed) {
@@ -40,7 +40,7 @@ final class DocumentIndex {
             return source.substring(start, end).strip();
         }
     }
-    record Snapshot(int schema, int chunkChars, Map<String, Entry> files) {}
+    record Snapshot(int schema, int chunkChars, String aliasKey, Map<String, Entry> files) {}
     record Chunk(String file, CachedChunk cached) {
         Chunk(String file, String text) {
             this(file, new CachedChunk(text));
@@ -52,6 +52,11 @@ final class DocumentIndex {
     }
 
     static List<Chunk> load(ObjectMapper mapper, Path docs, Path cache, int chunkChars) throws IOException {
+        return load(mapper, docs, cache, chunkChars, null, "");
+    }
+
+    static List<Chunk> load(ObjectMapper mapper, Path docs, Path cache, int chunkChars,
+                            CsvAliasGenerator generator, String aliasKey) throws IOException {
         Snapshot previous = null;
         if (Files.exists(cache)) {
             try {
@@ -69,11 +74,11 @@ final class DocumentIndex {
                 }
             }
         }
-        Snapshot updated = refresh(previous, current, chunkChars,
+        Snapshot updated = refresh(previous, current, chunkChars, aliasKey,
                 (name, text) -> {
                     var ranges = ranges(text, chunkChars, chunkChars / 6);
                     if (name.endsWith(".csv")) {
-                        return CsvSearchCopy.prepare(text, ranges);
+                        return CsvSearchCopy.prepare(text, ranges, generator);
                     }
                     return ranges.stream().map(range -> new CachedChunk(range.text(text))).toList();
                 });
@@ -94,6 +99,11 @@ final class DocumentIndex {
 
     static Snapshot refresh(Snapshot previous, Map<String, byte[]> files, int chunkChars,
                             BiFunction<String, String, List<CachedChunk>> prepare) {
+        return refresh(previous, files, chunkChars, "", prepare);
+    }
+
+    private static Snapshot refresh(Snapshot previous, Map<String, byte[]> files, int chunkChars, String aliasKey,
+                                    BiFunction<String, String, List<CachedChunk>> prepare) {
         Map<String, Entry> old = Map.of();
         if (previous != null && previous.schema() == SCHEMA && previous.chunkChars() == chunkChars) {
             old = previous.files();
@@ -102,13 +112,15 @@ final class DocumentIndex {
         for (var file : files.entrySet()) {
             String hash = sha256(file.getValue());
             Entry cached = old.get(file.getKey());
-            if (cached == null || !hash.equals(cached.sha256())) {
+            boolean changedAliases = file.getKey().endsWith(".csv") && previous != null
+                    && !aliasKey.equals(previous.aliasKey());
+            if (cached == null || !hash.equals(cached.sha256()) || changedAliases) {
                 String text = new String(file.getValue(), StandardCharsets.UTF_8);
                 cached = new Entry(hash, prepare.apply(file.getKey(), text));
             }
             result.put(file.getKey(), cached);
         }
-        return new Snapshot(SCHEMA, chunkChars, result);
+        return new Snapshot(SCHEMA, chunkChars, aliasKey, result);
     }
 
     static List<String> split(String text, int limit, int overlap) {
