@@ -14,7 +14,7 @@ class RagConfiguration {
     @Bean
     Search search(ObjectMapper mapper, RagApplication.Settings settings) throws IOException {
         var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars());
-        return new Search(chunks, settings.ranking(), settings.stemming());
+        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost());
     }
 
     @Bean

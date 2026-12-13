@@ -11,6 +11,7 @@ services:
       RAG_RANKING: ${RAG_RANKING:-bm25}
       RAG_STEMMING: ${RAG_STEMMING:-true}
       RAG_MAX_RESULTS: ${RAG_MAX_RESULTS:-6}
+      RAG_QUESTION_BOOST: ${RAG_QUESTION_BOOST:-1.0}
       RAG_CHUNK_CHARS: ${RAG_CHUNK_CHARS:-1100}
     volumes:
       - ./docs:/app/docs:ro

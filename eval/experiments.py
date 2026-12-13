@@ -11,11 +11,14 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent.parent
 VARIANTS = {
-    # Each entry changes a single setting relative to the preceding entry.
+    # The first four entries each change one setting from the preceding entry.
     "simple": {"RAG_RANKING": "simple", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
     "bm25": {"RAG_RANKING": "bm25", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
     "bm25-stem": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6"},
     "bm25-stem-top1": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "1"},
+    # Isolate question-sentence weighting relative to bm25-stem.
+    "bm25-stem-focus": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
+                        "RAG_QUESTION_BOOST": "2.0"},
 }
 
 
@@ -61,7 +64,8 @@ def run(args):
             if variant == "grep":
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
-            env = dict(os.environ, **VARIANTS[variant])
+            env = dict(os.environ, RAG_QUESTION_BOOST="1.0")
+            env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,
                        SERVER_PORT=str(args.app_port), RAG_CHUNK_CHARS="1100",
                        DOCS_DIR="docs", INDEX_FILE="index/chunks.json", QUERY_LOG="logs/queries.jsonl")

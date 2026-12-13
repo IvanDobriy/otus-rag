@@ -31,14 +31,16 @@ final class Search {
 
     private final Ranking ranking;
     private final boolean stemming;
+    private final double questionBoost;
     private final List<Indexed> documents;
     private final List<Passage> lines;
     private final Map<String, Integer> frequencies = new HashMap<>();
     private final double averageLength;
 
-    Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming) {
+    Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming, double questionBoost) {
         this.ranking = ranking;
         this.stemming = stemming;
+        this.questionBoost = questionBoost;
         documents = chunks.stream().map(chunk -> {
             Terms terms = stemming ? chunk.cached().stemmed() : chunk.cached().exact();
             terms.counts().keySet().forEach(word -> frequencies.merge(word, 1, Integer::sum));
@@ -51,8 +53,8 @@ final class Search {
 
     Result find(String question, int limit, boolean grep) {
         List<String> parts = new ArrayList<>(DocumentIndex.split(question, 2500, 250));
-        boolean longQuestion = parts.size() > 1;
-        if (longQuestion) {
+        int windows = parts.size();
+        if (windows > 1) {
             QUESTION_SENTENCE.matcher(question).results().map(match -> match.group().strip()).distinct()
                     .forEach(parts::add);
         }
@@ -65,15 +67,17 @@ final class Search {
                 continue;
             }
             queries.add(String.join(" ", terms));
+            double weight = i >= windows ? questionBoost : 1.0;
+            double normalization = Math.sqrt(terms.size());
             if (literal) {
                 for (var line : lines) {
                     String normalized = line.text().toLowerCase(Locale.ROOT);
                     double score = terms.stream().filter(normalized::contains).count();
-                    offer(candidates, line, i, score / Math.sqrt(terms.size()));
+                    offer(candidates, line, i, score / normalization * weight);
                 }
             } else {
                 for (var document : documents) {
-                    double score = score(document, terms) / Math.sqrt(terms.size());
+                    double score = score(document, terms) / normalization * weight;
                     if (score > 0) {
                         offer(candidates, new Passage(document.chunk().file(), document.chunk().text()), i, score);
                     }
@@ -84,8 +88,11 @@ final class Search {
                 .sorted(Comparator.comparingDouble((Candidate c) -> c.hit().score()).reversed()
                         .thenComparing(c -> c.hit().file()).thenComparing(c -> c.hit().text()))
                 .limit(limit).toList();
-        var selected = parts.size() <= 1 ? parts : best.stream().map(Candidate::part).distinct()
-                .limit(2).sorted().map(parts::get).toList();
+        var bestParts = best.stream().map(Candidate::part).distinct().toList();
+        if (questionBoost > 1 && bestParts.stream().anyMatch(part -> part >= windows)) {
+            bestParts = bestParts.stream().filter(part -> part >= windows).toList();
+        }
+        var selected = parts.size() <= 1 ? parts : bestParts.stream().limit(2).sorted().map(parts::get).toList();
         return new Result(queries, selected, best.stream().map(Candidate::hit).toList());
     }
 
