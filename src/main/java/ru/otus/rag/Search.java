@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 final class Search {
-    enum Ranking { SIMPLE, BM25, GREP }
+    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING }
 
     record Hit(String file, String text, double score) {}
     record Result(List<String> queries, List<String> questionParts, List<Hit> hits) {}
@@ -30,6 +30,7 @@ final class Search {
             "же", "до", "на", "за", "от", "об", "под", "про", "который", "сколько");
 
     private final Ranking ranking;
+    private final VectorIndex vectors;
     private final boolean stemming;
     private final double questionBoost;
     private final List<Indexed> documents;
@@ -38,7 +39,13 @@ final class Search {
     private final double averageLength;
 
     Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming, double questionBoost) {
+        this(chunks, ranking, stemming, questionBoost, null);
+    }
+
+    Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming,
+           double questionBoost, VectorIndex vectors) {
         this.ranking = ranking;
+        this.vectors = vectors;
         this.stemming = stemming;
         this.questionBoost = questionBoost;
         documents = chunks.stream().map(chunk -> {
@@ -61,13 +68,22 @@ final class Search {
         List<String> queries = new ArrayList<>();
         Map<Passage, Candidate> candidates = new HashMap<>();
         boolean literal = grep || ranking == Ranking.GREP;
+        boolean semantic = !literal && ranking == Ranking.EMBEDDING;
+        var vectorMatches = semantic ? vectors.find(parts, limit) : List.<List<Hit>>of();
         for (int i = 0; i < parts.size(); i++) {
+            double weight = i >= windows ? questionBoost : 1.0;
+            if (semantic) {
+                queries.add(parts.get(i));
+                for (Hit hit : vectorMatches.get(i)) {
+                    offer(candidates, new Passage(hit.file(), hit.text()), i, hit.score() * weight);
+                }
+                continue;
+            }
             Set<String> terms = new LinkedHashSet<>(literal ? literalWords(parts.get(i)) : words(parts.get(i), stemming));
             if (terms.isEmpty()) {
                 continue;
             }
             queries.add(String.join(" ", terms));
-            double weight = i >= windows ? questionBoost : 1.0;
             double normalization = Math.sqrt(terms.size());
             if (literal) {
                 for (var line : lines) {

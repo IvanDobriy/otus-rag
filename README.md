@@ -14,6 +14,7 @@ OLLAMA_HOST=0.0.0.0 OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 
 ```bash
 ollama pull qwen3:4b-instruct
+ollama pull bge-m3
 docker compose up --build
 ```
 
@@ -39,7 +40,7 @@ LLM_MODEL=qwen3:8b docker compose up
 java -jar build/libs/simple-rag.jar
 ```
 
-Приложение читает `docs/` при старте. После редактирования документа выполните `docker compose restart rag`. Журнал доступен в `logs/queries.jsonl`, индекс хранится в Docker volume.
+Приложение читает `docs/` при старте. После редактирования документа выполните `docker compose restart rag`. Журнал доступен в `logs/queries.jsonl`, кеш нарезки документов хранится в Docker volume.
 
 ## Варианты поиска
 
@@ -51,15 +52,18 @@ java -jar build/libs/simple-rag.jar
 | `bm25-stem-top1` | bm25 | true | 1 |
 
 Размер фрагмента задаёт `RAG_CHUNK_CHARS` (1100 по умолчанию).
-По умолчанию активен `bm25-stem-focus`. Он использует BM25, нормализацию русских
-окончаний и до шести результатов, а в длинном письме повышает вес вопросительных предложений
-через `RAG_QUESTION_BOOST=2.0`. У четырёх вариантов из таблицы этот вес равен `1.0`. Для строкового поиска можно передать `/ask?mode=grep`. Сравнительный прогон `grep` использует отдельного агента курса.
+По умолчанию используется векторный поиск `RAG_RANKING=embedding`. Эмбеддинги
+`bge-m3` хранятся в RAM процесса и заново вычисляются при старте. Адрес Ollama
+для эмбеддингов задаёт `EMBEDDING_BASE_URL`, модель — `EMBEDDING_MODEL`, порог
+сходства — `EMBEDDING_MIN_SCORE`. Поиск возвращает до шести фрагментов.
+Чтобы вернуться к BM25, запустите `RAG_RANKING=bm25 docker compose up`. Для строкового поиска можно передать `/ask?mode=grep`. Сравнительный прогон `grep` использует отдельного агента курса.
 
 Для экспериментов нужны Python 3.10+ и JDK 25. Остановите приложение на используемом порту либо передайте `--app-port`.
 
 ```bash
 ./gradlew bootJar
 python3 eval/experiments.py run grep simple bm25 bm25-stem bm25-stem-top1
+python3 eval/experiments.py run embedding
 python3 eval/experiments.py compare eval_results/ПЕРВЫЙ.json eval_results/ВТОРОЙ.json
 ```
 

@@ -19,11 +19,14 @@ VARIANTS = {
     # Isolate question-sentence weighting relative to bm25-stem.
     "bm25-stem-focus": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                         "RAG_QUESTION_BOOST": "2.0"},
+    "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
+                  "RAG_QUESTION_BOOST": "2.0"},
 }
 
 
-def wait_for_port(url, process):
-    for _ in range(120):
+def wait_for_port(url, process, timeout=60):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"Process exited with code {process.returncode}")
         try:
@@ -65,6 +68,7 @@ def run(args):
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
             env = dict(os.environ, RAG_QUESTION_BOOST="1.0")
+            env.setdefault("EMBEDDING_BASE_URL", args.ollama)
             env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,
                        SERVER_PORT=str(args.app_port), RAG_CHUNK_CHARS="1100",
@@ -72,7 +76,7 @@ def run(args):
             app = subprocess.Popen(["java", "-jar", str(args.jar.resolve())], cwd=ROOT, env=env)
             try:
                 url = f"http://127.0.0.1:{args.app_port}/ask"
-                wait_for_port(url, app)
+                wait_for_port(url, app, timeout=600)
                 subprocess.run([*evaluate, "--url", url], cwd=ROOT, check=True)
             finally:
                 terminate(app)

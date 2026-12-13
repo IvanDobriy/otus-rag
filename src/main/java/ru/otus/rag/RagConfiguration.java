@@ -3,6 +3,7 @@ package ru.otus.rag;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Map;
@@ -12,9 +13,21 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 class RagConfiguration {
     @Bean
-    Search search(ObjectMapper mapper, RagApplication.Settings settings) throws IOException {
+    Search search(ObjectMapper mapper, RagApplication.Settings settings,
+                  RagApplication.EmbeddingSettings embedding) throws IOException {
         var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars());
-        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost());
+        VectorIndex vectors = null;
+        if (settings.ranking() == Search.Ranking.EMBEDDING) {
+            var model = OpenAiEmbeddingModel.builder()
+                    .baseUrl(openAiUrl(embedding.baseUrl()))
+                    .apiKey("ollama")
+                    .modelName(embedding.model())
+                    .timeout(Duration.ofSeconds(60))
+                    .maxRetries(0)
+                    .build();
+            vectors = new VectorIndex(chunks, model, embedding.minScore());
+        }
+        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost(), vectors);
     }
 
     @Bean
@@ -24,12 +37,8 @@ class RagConfiguration {
 
     @Bean
     ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener) {
-        String url = settings.baseUrl().replaceAll("/+$", "");
-        if (!java.net.URI.create(url).getPath().endsWith("/v1")) {
-            url += "/v1";
-        }
         return OpenAiChatModel.builder()
-                .baseUrl(url)
+                .baseUrl(openAiUrl(settings.baseUrl()))
                 .apiKey("ollama")
                 .modelName(settings.model())
                 .maxTokens(250)
@@ -39,6 +48,11 @@ class RagConfiguration {
                 .customParameters(Map.of("think", false))
                 .listeners(listener)
                 .build();
+    }
+
+    private static String openAiUrl(String baseUrl) {
+        String url = baseUrl.replaceAll("/+$", "");
+        return java.net.URI.create(url).getPath().endsWith("/v1") ? url : url + "/v1";
     }
 
     @Bean

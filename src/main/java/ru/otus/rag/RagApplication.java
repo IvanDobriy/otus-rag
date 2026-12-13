@@ -7,11 +7,14 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 @SpringBootApplication
-@EnableConfigurationProperties(RagApplication.Settings.class)
+@EnableConfigurationProperties({RagApplication.Settings.class, RagApplication.EmbeddingSettings.class})
 public class RagApplication {
     public static void main(String[] args) {
         SpringApplication.run(RagApplication.class, args);
     }
+
+    @ConfigurationProperties("rag.embedding")
+    public record EmbeddingSettings(String baseUrl, String model, double minScore) {}
 
     @ConfigurationProperties("rag")
     public record Settings(Path docs, Path index, Path log, Search.Ranking ranking, boolean stemming,
