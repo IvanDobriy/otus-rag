@@ -12,9 +12,9 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parent.parent
 VARIANTS = {
     # Each entry changes a single setting relative to the preceding entry.
-    "simple": {"RAG_RANKING": "simple", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "10"},
-    "bm25": {"RAG_RANKING": "bm25", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "10"},
-    "bm25-stem": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "10"},
+    "simple": {"RAG_RANKING": "simple", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
+    "bm25": {"RAG_RANKING": "bm25", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
+    "bm25-stem": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6"},
     "bm25-stem-top1": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "1"},
 }
 

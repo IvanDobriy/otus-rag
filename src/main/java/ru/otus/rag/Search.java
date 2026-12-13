@@ -20,6 +20,7 @@ final class Search {
     private record Passage(String file, String text) {}
     private record Candidate(int part, Hit hit) {}
 
+    private static final Pattern QUESTION_SENTENCE = Pattern.compile("[^.!?\\r\\n]{5,500}\\?");
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Pattern SUFFIX = Pattern.compile(
             "(иями|ями|ами|ого|ему|ому|ыми|ими|ая|яя|ое|ее|ые|ие|ий|ый|ой|ом|ям|ах|ях|ов|ев|ам|ем|ии|ия|ию|ей|[аеиоуыюяь])$");
@@ -49,7 +50,12 @@ final class Search {
     }
 
     Result find(String question, int limit, boolean grep) {
-        List<String> parts = DocumentIndex.split(question, 2500, 250);
+        List<String> parts = new ArrayList<>(DocumentIndex.split(question, 2500, 250));
+        boolean longQuestion = parts.size() > 1;
+        if (longQuestion) {
+            QUESTION_SENTENCE.matcher(question).results().map(match -> match.group().strip()).distinct()
+                    .forEach(parts::add);
+        }
         List<String> queries = new ArrayList<>();
         Map<Passage, Candidate> candidates = new HashMap<>();
         boolean literal = grep || ranking == Ranking.GREP;

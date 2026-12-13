@@ -32,7 +32,7 @@ class RagConfiguration {
                 .baseUrl(url)
                 .apiKey("ollama")
                 .modelName(settings.model())
-                .maxTokens(900)
+                .maxTokens(250)
                 .temperature(0.0)
                 .maxRetries(0)
                 .timeout(Duration.ofSeconds(285))

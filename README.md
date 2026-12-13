@@ -45,9 +45,9 @@ java -jar build/libs/simple-rag.jar
 
 | Вариант | `RAG_RANKING` | `RAG_STEMMING` | `RAG_MAX_RESULTS` |
 | --- | --- | --- | ---: |
-| `simple` | simple | false | 10 |
-| `bm25` | bm25 | false | 10 |
-| `bm25-stem` | bm25 | true | 10 |
+| `simple` | simple | false | 6 |
+| `bm25` | bm25 | false | 6 |
+| `bm25-stem` | bm25 | true | 6 |
 | `bm25-stem-top1` | bm25 | true | 1 |
 
 Размер фрагмента задаёт `RAG_CHUNK_CHARS` (1100 по умолчанию). Для строкового поиска можно передать `/ask?mode=grep`. Сравнительный прогон `grep` использует отдельного агента курса.

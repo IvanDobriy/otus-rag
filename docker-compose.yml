@@ -10,7 +10,7 @@ services:
       LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
       RAG_RANKING: ${RAG_RANKING:-bm25}
       RAG_STEMMING: ${RAG_STEMMING:-true}
-      RAG_MAX_RESULTS: ${RAG_MAX_RESULTS:-10}
+      RAG_MAX_RESULTS: ${RAG_MAX_RESULTS:-6}
       RAG_CHUNK_CHARS: ${RAG_CHUNK_CHARS:-1100}
     volumes:
       - ./docs:/app/docs:ro

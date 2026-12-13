@@ -10,7 +10,7 @@ rag:
   log: ${QUERY_LOG:logs/queries.jsonl}
   ranking: ${RAG_RANKING:bm25}
   stemming: ${RAG_STEMMING:true}
-  max-results: ${RAG_MAX_RESULTS:10}
+  max-results: ${RAG_MAX_RESULTS:6}
   chunk-chars: ${RAG_CHUNK_CHARS:1100}
   base-url: ${LLM_BASE_URL:http://localhost:11434/v1}
   model: ${LLM_MODEL:qwen3:4b-instruct}
