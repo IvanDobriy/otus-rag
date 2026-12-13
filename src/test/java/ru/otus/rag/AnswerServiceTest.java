@@ -25,7 +25,7 @@ class AnswerServiceTest {
         var settings = new RagApplication.Settings(temporary, temporary.resolve("index"), path,
                 Search.Ranking.BM25, true, 10, 1100, 1, "http://localhost:11434", "qwen3:4b-instruct");
         var service = new AnswerService(new Search(List.of(), settings.ranking(), settings.stemming(), settings.questionBoost()),
-                model, new ModelUsageListener(), new QueryLog(mapper, path), settings, new FollowUpSearch(null), mapper);
+                model, new ModelUsageListener(), new QueryLog(mapper, path), settings, new FollowUpSearch(null), mapper, false);
         assertEquals(AnswerService.NO_ANSWER, service.answer("Вопрос\nиз письма", false));
         verifyNoInteractions(model);
         var lines = Files.readAllLines(path);

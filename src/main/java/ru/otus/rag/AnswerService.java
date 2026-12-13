@@ -13,6 +13,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -39,9 +40,12 @@ class AnswerService {
     private final int limit;
     private final FollowUpSearch followUp;
     private final ObjectMapper mapper;
+    private final boolean adaptiveContext;
+    private final boolean stemming;
 
     AnswerService(Search search, ChatModel model, ModelUsageListener listener, QueryLog log,
-                  RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper) {
+                  RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper,
+                  @Value("${rag.adaptive-context}") boolean adaptiveContext) {
         this.search = search;
         this.model = model;
         this.listener = listener;
@@ -49,6 +53,8 @@ class AnswerService {
         this.limit = settings.maxResults();
         this.followUp = followUp;
         this.mapper = mapper;
+        this.adaptiveContext = adaptiveContext && settings.ranking() == Search.Ranking.BM25;
+        this.stemming = settings.stemming();
     }
 
     String answer(String question, boolean grep) {
@@ -70,7 +76,9 @@ class AnswerService {
             StringBuilder prompt = new StringBuilder("Вопрос или фрагменты письма с вопросом:\n")
                     .append(String.join("\n[…]\n", result.questionParts())).append("\n\nДокументы:\n");
             int remaining = 14500 - bytes(prompt.toString());
-            for (var hit : found) {
+            List<Search.Hit> promptHits = adaptiveContext && !grep && kind == FollowUpSearch.Kind.NONE
+                    ? AdaptiveContext.select(question, result, stemming) : found;
+            for (var hit : promptHits) {
                 int rank = context.size() + 1;
                 String fragment = "\n[" + rank + "] " + hit.file() + "\n" + hit.text() + "\n";
                 if (bytes(fragment) <= remaining) {

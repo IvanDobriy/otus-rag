@@ -25,6 +25,9 @@ VARIANTS = {
                          "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_CSV_ALIASES": "true"},
     "bm25-csv-follow-up": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                            "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true"},
+    "bm25-csv-adaptive": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
+                          "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true",
+                          "RAG_ADAPTIVE_CONTEXT": "true"},
     "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                   "RAG_QUESTION_BOOST": "2.0"},
 }
@@ -73,7 +76,8 @@ def run(args):
             if variant == "grep":
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
-            env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false")
+            env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false",
+                       RAG_ADAPTIVE_CONTEXT="false")
             env.setdefault("EMBEDDING_BASE_URL", args.ollama)
             env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,
