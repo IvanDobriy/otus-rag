@@ -16,7 +16,7 @@ final class Search {
     record Hit(String file, String text, double score) {}
     record Result(List<String> queries, List<String> questionParts, List<Hit> hits) {}
     record Terms(Map<String, Integer> counts, int length) {}
-    private record Indexed(DocumentIndex.Chunk chunk, Terms terms) {}
+    private record Indexed(Passage passage, Terms terms) {}
     private record Passage(String file, String text) {}
     private record Candidate(int part, Hit hit) {}
 
@@ -39,19 +39,22 @@ final class Search {
     private final double averageLength;
 
     Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming, double questionBoost) {
-        this(chunks, ranking, stemming, questionBoost, null);
+        this(chunks, ranking, stemming, questionBoost, null, false);
     }
 
     Search(List<DocumentIndex.Chunk> chunks, Ranking ranking, boolean stemming,
-           double questionBoost, VectorIndex vectors) {
+           double questionBoost, VectorIndex vectors, boolean csvLabels) {
         this.ranking = ranking;
         this.vectors = vectors;
         this.stemming = stemming;
         this.questionBoost = questionBoost;
         documents = chunks.stream().map(chunk -> {
-            Terms terms = stemming ? chunk.cached().stemmed() : chunk.cached().exact();
+            var copy = ranking == Ranking.BM25 && csvLabels ? chunk.cached().copy() : null;
+            Terms terms = copy == null
+                    ? (stemming ? chunk.cached().stemmed() : chunk.cached().exact())
+                    : (stemming ? copy.stemmed() : copy.exact());
             terms.counts().keySet().forEach(word -> frequencies.merge(word, 1, Integer::sum));
-            return new Indexed(chunk, terms);
+            return new Indexed(new Passage(chunk.file(), copy == null ? chunk.text() : copy.sourceText()), terms);
         }).toList();
         lines = chunks.stream().flatMap(chunk -> chunk.text().lines()
                 .map(line -> new Passage(chunk.file(), line))).distinct().toList();
@@ -95,7 +98,7 @@ final class Search {
                 for (var document : documents) {
                     double score = score(document, terms) / normalization * weight;
                     if (score > 0) {
-                        offer(candidates, new Passage(document.chunk().file(), document.chunk().text()), i, score);
+                        offer(candidates, document.passage(), i, score);
                     }
                 }
             }

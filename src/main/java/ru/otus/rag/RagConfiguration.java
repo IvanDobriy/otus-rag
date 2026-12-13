@@ -7,6 +7,7 @@ import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -14,7 +15,8 @@ import org.springframework.context.annotation.Configuration;
 class RagConfiguration {
     @Bean
     Search search(ObjectMapper mapper, RagApplication.Settings settings,
-                  RagApplication.EmbeddingSettings embedding) throws IOException {
+                  RagApplication.EmbeddingSettings embedding,
+                  @Value("${rag.csv-labels}") boolean csvLabels) throws IOException {
         var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars());
         VectorIndex vectors = null;
         if (settings.ranking() == Search.Ranking.EMBEDDING) {
@@ -27,7 +29,7 @@ class RagConfiguration {
                     .build();
             vectors = new VectorIndex(chunks, model, embedding.minScore());
         }
-        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost(), vectors);
+        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost(), vectors, csvLabels);
     }
 
     @Bean

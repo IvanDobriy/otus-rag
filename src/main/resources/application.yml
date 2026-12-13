@@ -9,6 +9,7 @@ rag:
   index: ${INDEX_FILE:index/chunks.json}
   log: ${QUERY_LOG:logs/queries.jsonl}
   ranking: ${RAG_RANKING:embedding}
+  csv-labels: ${RAG_CSV_LABELS:true}
   stemming: ${RAG_STEMMING:true}
   max-results: ${RAG_MAX_RESULTS:6}
   question-boost: ${RAG_QUESTION_BOOST:2.0}

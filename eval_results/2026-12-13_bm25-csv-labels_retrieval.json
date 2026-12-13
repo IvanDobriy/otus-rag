@@ -1,0 +1,1402 @@
+{
+  "date": "2026-12-13",
+  "kind": "retrieval-only",
+  "questions": "questions.jsonl",
+  "configuration": {
+    "ranking": "bm25",
+    "stemming": true,
+    "question_boost": 2.0,
+    "chunk_chars": 1100,
+    "max_results": 6,
+    "baseline_csv_labels": false,
+    "labelled_csv_labels": true
+  },
+  "summary": {
+    "total": 26,
+    "graded": 23,
+    "mean_recall_at_5": {
+      "baseline": 0.7608695652173914,
+      "labelled": 0.8043478260869565
+    }
+  },
+  "rows": [
+    {
+      "id": "Q1",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 7.300533087270238
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 3.994794062695576
+          },
+          {
+            "file": "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+            "score": 3.904544732579896
+          },
+          {
+            "file": "README.md",
+            "score": 3.903916413758088
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 3.880297046585764
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 7.7510004939682915
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 4.254803733333045
+          },
+          {
+            "file": "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+            "score": 4.168027125862999
+          },
+          {
+            "file": "README.md",
+            "score": 4.1659952629837
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 4.123591882927158
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q2",
+      "baseline": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 8.869215674962073
+          },
+          {
+            "file": "02_teoriya/byulleten_41_1968_postoyannaya_razbeganiya.md",
+            "score": 7.123517040683042
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.899950519286961
+          },
+          {
+            "file": "README.md",
+            "score": 6.25199109723977
+          },
+          {
+            "file": "08_specifikacii/edinicy_izmereniya.md",
+            "score": 5.826992924802923
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 9.319738994335053
+          },
+          {
+            "file": "02_teoriya/byulleten_41_1968_postoyannaya_razbeganiya.md",
+            "score": 7.491193129598769
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 7.171792753138792
+          },
+          {
+            "file": "README.md",
+            "score": 6.634650757820454
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 6.227376137939011
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q3",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 3.330521438626346
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 3.2690599791085466
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 3.2073634407625353
+          },
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 3.11227900645815
+          },
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 3.0173661444061284
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 3.5394507435410936
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 3.4549622837641127
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 3.3985154128481043
+          },
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 3.3109609634965365
+          },
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 3.223528793508847
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q4",
+      "baseline": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 5.06384295668324
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 4.968952234672913
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 4.866633682893657
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 4.7446233283184815
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 4.49936642300319
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 5.3269578734268945
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 5.267782949245167
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 5.173172649169341
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 5.062684390137214
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 4.83292165618038
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q5",
+      "baseline": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "07_dannye/konstanty_redakciya_1974.csv",
+            "score": 4.716580329260111
+          },
+          {
+            "file": "07_dannye/publikacii_ipk.csv",
+            "score": 4.5759742964537455
+          },
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 4.411811378116292
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 4.36551022235769
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 4.298269265849356
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 4.367572713117569
+          },
+          {
+            "file": "07_dannye/konstanty_redakciya_1974.csv",
+            "score": 4.2784336398012295
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 4.240258990694425
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 4.119881007348952
+          },
+          {
+            "file": "07_dannye/publikacii_ipk.csv",
+            "score": 4.0911315421592835
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q6",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 6.353916525307492
+          },
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 4.3465695991265685
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.4769713649128935
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 3.2111142150568193
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 2.9450104818430085
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 6.769740464873179
+          },
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 4.64846196405062
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.798683122647031
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 3.3609912414628074
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 3.129225727619858
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q7",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.610476755352619
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 5.404575026482054
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 5.202538755631362
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 4.965163519466914
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 4.934539730987564
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.940871405523064
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 5.69574207736785
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.298551736673902
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 5.297216268157874
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 5.270539884158723
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q8",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 6.155480817602537
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 5.321558752171232
+          },
+          {
+            "file": "07_dannye/konstanty_redakciya_2022.csv",
+            "score": 4.659549454149584
+          },
+          {
+            "file": "05_nablyudeniya/obhod-1_itogovyy_otchet_2021.md",
+            "score": 4.6389248023509095
+          },
+          {
+            "file": "07_dannye/hronologiya.csv",
+            "score": 4.558779614428167
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 6.671803426175845
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 5.559683901263388
+          },
+          {
+            "file": "05_nablyudeniya/obhod-1_itogovyy_otchet_2021.md",
+            "score": 4.952605877226677
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 4.601255502839146
+          },
+          {
+            "file": "06_protokoly/spor_cilindristy_i_listoviki.md",
+            "score": 4.5484135826686485
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q9",
+      "baseline": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 4.10438445328931
+          },
+          {
+            "file": "08_specifikacii/perimetr-1_pasport.md",
+            "score": 3.526051406315373
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 3.394568371565217
+          },
+          {
+            "file": "07_dannye/hronologiya.csv",
+            "score": 3.3023295554186483
+          },
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 3.235539886309571
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 4.370172364797152
+          },
+          {
+            "file": "08_specifikacii/perimetr-1_pasport.md",
+            "score": 3.7091828391144723
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 3.685375911489792
+          },
+          {
+            "file": "03_istoriya/delo_parallelepipedova.md",
+            "score": 3.472425094925164
+          },
+          {
+            "file": "11_arhiv_pisma/tetradi_s_t_tochkina.md",
+            "score": 3.374937387427964
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q10",
+      "baseline": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+            "score": 6.256350687306919
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 6.171227317721457
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 5.988611805319449
+          },
+          {
+            "file": "07_dannye/observatorii.csv",
+            "score": 5.420728318905246
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 4.704382663654408
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "07_dannye/observatorii.csv",
+            "score": 8.530023616265707
+          },
+          {
+            "file": "07_dannye/observatorii.csv",
+            "score": 6.627136865135999
+          },
+          {
+            "file": "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+            "score": 6.5365471302900175
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 6.441507724746313
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 6.281797772901855
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q11",
+      "baseline": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 4.556366234241624
+          },
+          {
+            "file": "07_dannye/hronologiya.csv",
+            "score": 3.8372186768238685
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 3.831772603606892
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 3.7547869334808
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_posobie_ekskursovoda_2016.md",
+            "score": 3.539433769623265
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 0.5,
+        "hits": [
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 4.810688472301513
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 4.1099050632853755
+          },
+          {
+            "file": "07_dannye/instrumenty.csv",
+            "score": 4.034181431919343
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 4.029750845869041
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_posobie_ekskursovoda_2016.md",
+            "score": 3.8442936019037197
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q12",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 8.265622388846102
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 7.445258988716274
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 7.250272274589579
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 5.71922119477753
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 4.379162441032694
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 9.653152317009782
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 9.506465065221645
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 9.121698512613632
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 8.045144971062873
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 4.597164633995349
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q13",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 5.997457594262049
+          },
+          {
+            "file": "05_nablyudeniya/raspredelenie_vremeni_2026_zayavki.md",
+            "score": 4.3634729080461
+          },
+          {
+            "file": "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md",
+            "score": 3.6369361658759516
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 3.424810226137557
+          },
+          {
+            "file": "05_nablyudeniya/raspredelenie_vremeni_2026_zayavki.md",
+            "score": 3.113432135073492
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 8.026120545501158
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 7.158343493018552
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 6.034517464919376
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 6.032889722442501
+          },
+          {
+            "file": "05_nablyudeniya/raspredelenie_vremeni_2026_zayavki.md",
+            "score": 4.554678151962644
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q14",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 6.429260371836104
+          },
+          {
+            "file": "05_nablyudeniya/obhod-1_itogovyy_otchet_2021.md",
+            "score": 5.940332387877345
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 4.77343188821475
+          },
+          {
+            "file": "02_teoriya/temnaya_shtrihovka.txt",
+            "score": 4.0084483387958345
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 3.9898436875129883
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 6.7654167185677485
+          },
+          {
+            "file": "05_nablyudeniya/obhod-1_itogovyy_otchet_2021.md",
+            "score": 6.330630076132853
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 5.112238379681237
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 4.320063982268218
+          },
+          {
+            "file": "02_teoriya/temnaya_shtrihovka.txt",
+            "score": 4.285302061816463
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q15",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/chteniya_kvadratova.yaml",
+            "score": 4.435032200110864
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 4.049945085861141
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 3.9375173895647166
+          },
+          {
+            "file": "07_dannye/chteniya_kvadratova.yaml",
+            "score": 3.871006839266504
+          },
+          {
+            "file": "07_dannye/byudzhet_2015_2025.csv",
+            "score": 3.724222259717157
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/chteniya_kvadratova.yaml",
+            "score": 4.765201423672019
+          },
+          {
+            "file": "07_dannye/chteniya_kvadratova.yaml",
+            "score": 4.043010746210477
+          },
+          {
+            "file": "04_persony/treugolnikova_evdokiya_stepanovna.md",
+            "score": 3.924367706763979
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+            "score": 3.817609798366231
+          },
+          {
+            "file": "11_arhiv_pisma/sestry_katetovy_i_aptekar.md",
+            "score": 3.629007162894895
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q16",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "06_protokoly/spor_cilindristy_i_listoviki.md",
+            "score": 7.92444581489083
+          },
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 6.664181440792764
+          },
+          {
+            "file": "07_dannye/hronologiya.csv",
+            "score": 5.694100562731495
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 5.506915437343415
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+            "score": 5.3357771517754085
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "06_protokoly/spor_cilindristy_i_listoviki.md",
+            "score": 8.386613797640534
+          },
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 7.230324852987234
+          },
+          {
+            "file": "08_specifikacii/otrezok-3m_specifikaciya.txt",
+            "score": 5.808944053709929
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+            "score": 5.6267513275826175
+          },
+          {
+            "file": "07_dannye/hronologiya.csv",
+            "score": 5.602615459162408
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q17",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+            "score": 5.372465843411099
+          },
+          {
+            "file": "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md",
+            "score": 4.218560482538783
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 3.919471759952761
+          },
+          {
+            "file": "07_dannye/obzor_obhod2_config.json",
+            "score": 3.8464548334285302
+          },
+          {
+            "file": "07_dannye/obzor_obhod2_config.json",
+            "score": 3.6579370001939147
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+            "score": 5.589112694864858
+          },
+          {
+            "file": "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md",
+            "score": 4.465672002215564
+          },
+          {
+            "file": "07_dannye/obzor_obhod2_config.json",
+            "score": 4.132279582724224
+          },
+          {
+            "file": "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+            "score": 4.122635962866484
+          },
+          {
+            "file": "07_dannye/obzor_obhod2_config.json",
+            "score": 3.858608001807494
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q18",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 7.87457880675212
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 7.241928032488077
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 6.659273734972549
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 5.642581043983718
+          },
+          {
+            "file": "06_protokoly/spor_cilindristy_i_listoviki.md",
+            "score": 4.6538151893666795
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 8.309221114719103
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 7.734102930429288
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 6.994724726927698
+          },
+          {
+            "file": "02_teoriya/modeli_formy_ploskosti.md",
+            "score": 5.989303975478978
+          },
+          {
+            "file": "06_protokoly/spor_cilindristy_i_listoviki.md",
+            "score": 4.933010908515417
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q19",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 7.178967987905028
+          },
+          {
+            "file": "02_teoriya/zakon_pentagonova.md",
+            "score": 6.517532211490498
+          },
+          {
+            "file": "02_teoriya/zakon_pentagonova.md",
+            "score": 5.835248295307518
+          },
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 5.30144617185333
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.285509761943372
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 7.558316122173887
+          },
+          {
+            "file": "02_teoriya/zakon_pentagonova.md",
+            "score": 6.653210010874706
+          },
+          {
+            "file": "02_teoriya/zakon_pentagonova.md",
+            "score": 5.903599298137823
+          },
+          {
+            "file": "04_persony/okruzhnova_serafima_olegovna.md",
+            "score": 5.590128571066393
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.518544565817481
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q20",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 6.050938923344974
+          },
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 5.793499492935248
+          },
+          {
+            "file": "02_teoriya/byulleten_41_1968_postoyannaya_razbeganiya.md",
+            "score": 5.408739760899431
+          },
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 4.973724767123311
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 4.579354911588187
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 6.3502811227246045
+          },
+          {
+            "file": "02_teoriya/reliktovyy_gul.md",
+            "score": 5.845501290926892
+          },
+          {
+            "file": "02_teoriya/byulleten_41_1968_postoyannaya_razbeganiya.md",
+            "score": 5.614100751424786
+          },
+          {
+            "file": "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+            "score": 5.193787726754948
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 4.557506214550615
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q21",
+      "baseline": {
+        "recall_at_5": 0.0,
+        "hits": [
+          {
+            "file": "05_nablyudeniya/zhurnal_normal_2021.txt",
+            "score": 5.217584301175258
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 4.248692643344788
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 4.040828525767603
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 3.665992031101198
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 3.2077166451440178
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "05_nablyudeniya/zhurnal_normal_2021.txt",
+            "score": 5.61089343463494
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 4.598005465732053
+          },
+          {
+            "file": "02_teoriya/tolshchina_ploskosti.md",
+            "score": 4.392638386402442
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 4.004266025334228
+          },
+          {
+            "file": "07_dannye/publikacii_ipk.csv",
+            "score": 3.7355806454802996
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q22",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "08_specifikacii/edinicy_izmereniya.md",
+            "score": 6.722346884583412
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.171368405024279
+          },
+          {
+            "file": "07_dannye/konstanty_redakciya_2022.csv",
+            "score": 6.072537367434301
+          },
+          {
+            "file": "07_dannye/konstanty_redakciya_1974.csv",
+            "score": 6.0256849976764775
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 5.801129401114448
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "08_specifikacii/edinicy_izmereniya.md",
+            "score": 7.138142307790041
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.611103348327993
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 6.260045868255998
+          },
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.16174013530068
+          },
+          {
+            "file": "06_protokoly/protokol_uchenogo_soveta_2022-11-02.md",
+            "score": 6.079063527583317
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q23",
+      "baseline": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.847624865475688
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.703315245512647
+          },
+          {
+            "file": "07_dannye/sotrudniki_2025.csv",
+            "score": 3.5511418638404413
+          },
+          {
+            "file": "11_arhiv_pisma/pisma_sekushcheva_o_stroitelstve_1905-1911.md",
+            "score": 3.4731061728111263
+          },
+          {
+            "file": "07_dannye/sotrudniki_2025.csv",
+            "score": 3.40615860269536
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 4.083008540173622
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.952357489640165
+          },
+          {
+            "file": "11_arhiv_pisma/pisma_sekushcheva_o_stroitelstve_1905-1911.md",
+            "score": 3.771040396804344
+          },
+          {
+            "file": "10_muzei/verhnyaya_asimptota_prikaz_3_2025.md",
+            "score": 3.622430608426403
+          },
+          {
+            "file": "07_dannye/sotrudniki_2025.csv",
+            "score": 3.3502929196577327
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q24",
+      "baseline": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.398392863331985
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 5.318947498001777
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 5.1313169441277
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.086995022305564
+          },
+          {
+            "file": "04_persony/treugolnikova_evdokiya_stepanovna.md",
+            "score": 4.800319862461051
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+            "score": 6.696734805231573
+          },
+          {
+            "file": "01_obzor/glossariy.md",
+            "score": 5.7140950109795225
+          },
+          {
+            "file": "03_istoriya/istoriya_instituta.md",
+            "score": 5.476767405964154
+          },
+          {
+            "file": "01_obzor/chastye_voprosy.md",
+            "score": 5.449435215446643
+          },
+          {
+            "file": "04_persony/treugolnikova_evdokiya_stepanovna.md",
+            "score": 5.068627567508499
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q25",
+      "baseline": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "07_dannye/konstanty_redakciya_1974.csv",
+            "score": 5.070438111787251
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 3.9006863414206885
+          },
+          {
+            "file": "08_specifikacii/perimetr-1_pasport.md",
+            "score": 3.877239882949272
+          },
+          {
+            "file": "07_dannye/publikacii_ipk.csv",
+            "score": 3.425055077529973
+          },
+          {
+            "file": "07_dannye/instrumenty.csv",
+            "score": 3.374539489098315
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": null,
+        "hits": [
+          {
+            "file": "07_dannye/konstanty_redakciya_1974.csv",
+            "score": 5.037376303305631
+          },
+          {
+            "file": "08_specifikacii/otrezok-3_pasport.md",
+            "score": 4.224972599506098
+          },
+          {
+            "file": "08_specifikacii/perimetr-1_pasport.md",
+            "score": 4.040640835722599
+          },
+          {
+            "file": "04_persony/kvadratov_arkadiy_nikanorovich.md",
+            "score": 3.5088914079011113
+          },
+          {
+            "file": "02_teoriya/gravitaciya_v_dvuh_izmereniyah.md",
+            "score": 3.485263853519008
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q26",
+      "baseline": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 11.994915188524098
+          },
+          {
+            "file": "05_nablyudeniya/raspredelenie_vremeni_2026_zayavki.md",
+            "score": 8.7269458160922
+          },
+          {
+            "file": "07_dannye/reliktovyy_gul_izmereniya.csv",
+            "score": 7.459901427513813
+          },
+          {
+            "file": "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md",
+            "score": 7.273872331751903
+          },
+          {
+            "file": "02_teoriya/tonkiy_luch_itogi_2019.md",
+            "score": 6.849620452275114
+          }
+        ]
+      },
+      "labelled": {
+        "recall_at_5": 1.0,
+        "hits": [
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 16.052241091002315
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 14.316686986037103
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 12.069034929838752
+          },
+          {
+            "file": "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+            "score": 12.065779444885003
+          },
+          {
+            "file": "05_nablyudeniya/raspredelenie_vremeni_2026_zayavki.md",
+            "score": 9.109356303925289
+          }
+        ]
+      }
+    }
+  ]
+}

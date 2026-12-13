@@ -14,16 +14,30 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Function;
+import java.util.function.BiFunction;
 
 final class DocumentIndex {
     private static final Set<String> EXTENSIONS = Set.of("md", "txt", "csv", "json", "yaml", "yml");
-    private static final int SCHEMA = 2;
+    private static final int SCHEMA = 3;
 
     record Entry(String sha256, List<CachedChunk> chunks) {}
-    record CachedChunk(String text, Search.Terms exact, Search.Terms stemmed) {
+    record SearchCopy(String sourceText, String searchText, Search.Terms exact, Search.Terms stemmed) {
+        SearchCopy(String sourceText, String searchText) {
+            this(sourceText, searchText, Search.terms(searchText, false), Search.terms(searchText, true));
+        }
+    }
+    record CachedChunk(String text, Search.Terms exact, Search.Terms stemmed, SearchCopy copy) {
         CachedChunk(String text) {
-            this(text, Search.terms(text, false), Search.terms(text, true));
+            this(text, null);
+        }
+
+        CachedChunk(String text, SearchCopy copy) {
+            this(text, Search.terms(text, false), Search.terms(text, true), copy);
+        }
+    }
+    record Range(int start, int end) {
+        String text(String source) {
+            return source.substring(start, end).strip();
         }
     }
     record Snapshot(int schema, int chunkChars, Map<String, Entry> files) {}
@@ -56,7 +70,13 @@ final class DocumentIndex {
             }
         }
         Snapshot updated = refresh(previous, current, chunkChars,
-                text -> split(text, chunkChars, chunkChars / 6).stream().map(CachedChunk::new).toList());
+                (name, text) -> {
+                    var ranges = ranges(text, chunkChars, chunkChars / 6);
+                    if (name.endsWith(".csv")) {
+                        return CsvSearchCopy.prepare(text, ranges);
+                    }
+                    return ranges.stream().map(range -> new CachedChunk(range.text(text))).toList();
+                });
         if (!updated.equals(previous)) {
             Path parent = Files.createDirectories(cache.toAbsolutePath().getParent());
             Path temporary = Files.createTempFile(parent, "chunks-", ".json");
@@ -73,7 +93,7 @@ final class DocumentIndex {
     }
 
     static Snapshot refresh(Snapshot previous, Map<String, byte[]> files, int chunkChars,
-                            Function<String, List<CachedChunk>> prepare) {
+                            BiFunction<String, String, List<CachedChunk>> prepare) {
         Map<String, Entry> old = Map.of();
         if (previous != null && previous.schema() == SCHEMA && previous.chunkChars() == chunkChars) {
             old = previous.files();
@@ -84,7 +104,7 @@ final class DocumentIndex {
             Entry cached = old.get(file.getKey());
             if (cached == null || !hash.equals(cached.sha256())) {
                 String text = new String(file.getValue(), StandardCharsets.UTF_8);
-                cached = new Entry(hash, prepare.apply(text));
+                cached = new Entry(hash, prepare.apply(file.getKey(), text));
             }
             result.put(file.getKey(), cached);
         }
@@ -92,7 +112,11 @@ final class DocumentIndex {
     }
 
     static List<String> split(String text, int limit, int overlap) {
-        List<String> chunks = new ArrayList<>();
+        return ranges(text, limit, overlap).stream().map(range -> range.text(text)).toList();
+    }
+
+    private static List<Range> ranges(String text, int limit, int overlap) {
+        List<Range> chunks = new ArrayList<>();
         int start = 0;
         while (start < text.length()) {
             int end = Math.min(start + limit, text.length());
@@ -105,9 +129,9 @@ final class DocumentIndex {
                     end--;
                 }
             }
-            String chunk = text.substring(start, end).strip();
-            if (!chunk.isEmpty()) {
-                chunks.add(chunk);
+            var range = new Range(start, end);
+            if (!range.text(text).isEmpty()) {
+                chunks.add(range);
             }
             if (end == text.length()) {
                 break;
