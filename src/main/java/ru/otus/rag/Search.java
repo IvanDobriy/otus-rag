@@ -15,7 +15,9 @@ final class Search {
 
     record Hit(String file, String text, double score) {}
     record Result(List<String> queries, List<String> questionParts, List<Hit> hits) {}
-    private record Indexed(DocumentIndex.Chunk chunk, Map<String, Integer> counts, int length) {}
+    record Terms(Map<String, Integer> counts, int length) {}
+    private record Indexed(DocumentIndex.Chunk chunk, Terms terms) {}
+    private record Passage(String file, String text) {}
     private record Candidate(int part, Hit hit) {}
 
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
@@ -29,7 +31,7 @@ final class Search {
     private final Ranking ranking;
     private final boolean stemming;
     private final List<Indexed> documents;
-    private final List<DocumentIndex.Chunk> lines;
+    private final List<Passage> lines;
     private final Map<String, Integer> frequencies = new HashMap<>();
     private final double averageLength;
 
@@ -37,24 +39,22 @@ final class Search {
         this.ranking = ranking;
         this.stemming = stemming;
         documents = chunks.stream().map(chunk -> {
-            List<String> words = words(chunk.text());
-            Map<String, Integer> counts = new HashMap<>();
-            words.forEach(word -> counts.merge(word, 1, Integer::sum));
-            counts.keySet().forEach(word -> frequencies.merge(word, 1, Integer::sum));
-            return new Indexed(chunk, counts, words.size());
+            Terms terms = stemming ? chunk.cached().stemmed() : chunk.cached().exact();
+            terms.counts().keySet().forEach(word -> frequencies.merge(word, 1, Integer::sum));
+            return new Indexed(chunk, terms);
         }).toList();
         lines = chunks.stream().flatMap(chunk -> chunk.text().lines()
-                .map(line -> new DocumentIndex.Chunk(chunk.file(), line))).distinct().toList();
-        averageLength = Math.max(1, documents.stream().mapToInt(Indexed::length).average().orElse(1));
+                .map(line -> new Passage(chunk.file(), line))).distinct().toList();
+        averageLength = Math.max(1, documents.stream().mapToInt(document -> document.terms().length()).average().orElse(1));
     }
 
     Result find(String question, int limit, boolean grep) {
         List<String> parts = DocumentIndex.split(question, 2500, 250);
         List<String> queries = new ArrayList<>();
-        Map<DocumentIndex.Chunk, Candidate> candidates = new HashMap<>();
+        Map<Passage, Candidate> candidates = new HashMap<>();
         boolean literal = grep || ranking == Ranking.GREP;
         for (int i = 0; i < parts.size(); i++) {
-            Set<String> terms = new LinkedHashSet<>(literal ? literalWords(parts.get(i)) : words(parts.get(i)));
+            Set<String> terms = new LinkedHashSet<>(literal ? literalWords(parts.get(i)) : words(parts.get(i), stemming));
             if (terms.isEmpty()) {
                 continue;
             }
@@ -67,7 +67,10 @@ final class Search {
                 }
             } else {
                 for (var document : documents) {
-                    offer(candidates, document.chunk(), i, score(document, terms) / Math.sqrt(terms.size()));
+                    double score = score(document, terms) / Math.sqrt(terms.size());
+                    if (score > 0) {
+                        offer(candidates, new Passage(document.chunk().file(), document.chunk().text()), i, score);
+                    }
                 }
             }
         }
@@ -80,8 +83,8 @@ final class Search {
         return new Result(queries, selected, best.stream().map(Candidate::hit).toList());
     }
 
-    private static void offer(Map<DocumentIndex.Chunk, Candidate> candidates,
-                              DocumentIndex.Chunk chunk, int part, double score) {
+    private static void offer(Map<Passage, Candidate> candidates,
+                              Passage chunk, int part, double score) {
         if (score > 0) {
             var next = new Candidate(part, new Hit(chunk.file(), chunk.text(), score));
             candidates.merge(chunk, next, (old, value) -> old.hit().score() >= score ? old : value);
@@ -91,7 +94,7 @@ final class Search {
     private double score(Indexed document, Set<String> terms) {
         double score = 0;
         for (String term : terms) {
-            int count = document.counts().getOrDefault(term, 0);
+            int count = document.terms().counts().getOrDefault(term, 0);
             if (count == 0) {
                 continue;
             }
@@ -100,7 +103,7 @@ final class Search {
             } else {
                 double idf = Math.log1p((documents.size() - frequencies.get(term) + 0.5)
                         / (frequencies.get(term) + 0.5));
-                score += idf * count * 2.2 / (count + 1.2 * (0.25 + 0.75 * document.length() / averageLength));
+                score += idf * count * 2.2 / (count + 1.2 * (0.25 + 0.75 * document.terms().length() / averageLength));
             }
         }
         return score;
@@ -111,7 +114,14 @@ final class Search {
                 .map(match -> match.group()).filter(word -> word.length() > 1 && !STOP.contains(word)).toList();
     }
 
-    private List<String> words(String text) {
+    static Terms terms(String text, boolean stemming) {
+        List<String> tokens = words(text, stemming);
+        Map<String, Integer> counts = new HashMap<>();
+        tokens.forEach(word -> counts.merge(word, 1, Integer::sum));
+        return new Terms(counts, tokens.size());
+    }
+
+    private static List<String> words(String text, boolean stemming) {
         return literalWords(text.replace('ё', 'е').replace('Ё', 'Е')).stream()
                 .map(word -> stemming && word.length() >= 5 ? SUFFIX.matcher(word).replaceFirst("") : word)
                 .toList();

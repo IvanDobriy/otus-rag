@@ -14,15 +14,28 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.UnaryOperator;
+import java.util.function.Function;
 
 final class DocumentIndex {
     private static final Set<String> EXTENSIONS = Set.of("md", "txt", "csv", "json", "yaml", "yml");
-    private static final int SCHEMA = 1;
+    private static final int SCHEMA = 2;
 
-    record Entry(String sha256, List<String> chunks) {}
+    record Entry(String sha256, List<CachedChunk> chunks) {}
+    record CachedChunk(String text, Search.Terms exact, Search.Terms stemmed) {
+        CachedChunk(String text) {
+            this(text, Search.terms(text, false), Search.terms(text, true));
+        }
+    }
     record Snapshot(int schema, int chunkChars, Map<String, Entry> files) {}
-    record Chunk(String file, String text) {}
+    record Chunk(String file, CachedChunk cached) {
+        Chunk(String file, String text) {
+            this(file, new CachedChunk(text));
+        }
+
+        String text() {
+            return cached.text();
+        }
+    }
 
     static List<Chunk> load(ObjectMapper mapper, Path docs, Path cache, int chunkChars) throws IOException {
         Snapshot previous = null;
@@ -42,7 +55,8 @@ final class DocumentIndex {
                 }
             }
         }
-        Snapshot updated = refresh(previous, current, chunkChars, text -> text);
+        Snapshot updated = refresh(previous, current, chunkChars,
+                text -> split(text, chunkChars, chunkChars / 6).stream().map(CachedChunk::new).toList());
         if (!updated.equals(previous)) {
             Path parent = Files.createDirectories(cache.toAbsolutePath().getParent());
             Path temporary = Files.createTempFile(parent, "chunks-", ".json");
@@ -59,7 +73,7 @@ final class DocumentIndex {
     }
 
     static Snapshot refresh(Snapshot previous, Map<String, byte[]> files, int chunkChars,
-                            UnaryOperator<String> decode) {
+                            Function<String, List<CachedChunk>> prepare) {
         Map<String, Entry> old = Map.of();
         if (previous != null && previous.schema() == SCHEMA && previous.chunkChars() == chunkChars) {
             old = previous.files();
@@ -69,8 +83,8 @@ final class DocumentIndex {
             String hash = sha256(file.getValue());
             Entry cached = old.get(file.getKey());
             if (cached == null || !hash.equals(cached.sha256())) {
-                String text = decode.apply(new String(file.getValue(), StandardCharsets.UTF_8));
-                cached = new Entry(hash, split(text, chunkChars, chunkChars / 6));
+                String text = new String(file.getValue(), StandardCharsets.UTF_8);
+                cached = new Entry(hash, prepare.apply(text));
             }
             result.put(file.getKey(), cached);
         }
