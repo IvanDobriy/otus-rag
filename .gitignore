@@ -1,0 +1,6 @@
+.gradle/
+build/
+logs/
+index/
+__pycache__/
+.idea/
