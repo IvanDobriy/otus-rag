@@ -4,3 +4,8 @@ logs/
 index/
 __pycache__/
 .idea/
+
+# Локальные материалы, из которых собран проект
+/myRag/
+/rag/
+/project_rag_search-248024-6dca53.md
