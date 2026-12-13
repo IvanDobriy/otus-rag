@@ -60,4 +60,4 @@ python3 eval/experiments.py run grep simple bm25 bm25-stem bm25-stem-top1
 python3 eval/experiments.py compare eval_results/ПЕРВЫЙ.json eval_results/ВТОРОЙ.json
 ```
 
-`--only Q1,Q5` ограничивает прогон для отладки. `--model qwen3:8b` запускает отдельную серию с моделью курса. Подробный порядок работы описан в [skill](skills/rag-eval/SKILL.md).
+`--only Q1,Q5` ограничивает прогон для отладки. `--model qwen3:8b` запускает отдельную серию с моделью курса. Подробный порядок работы описан в [skill](.agents/skills/rag-eval/SKILL.md).
