@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -49,10 +48,7 @@ final class DependentSearch {
             var candidates = new LinkedHashMap<Passage, Search.Hit>();
             root.hits().stream().limit(2).forEach(hit -> add(candidates, hit));
             first.hits().forEach(hit -> add(candidates, hit));
-            var queries = new ArrayList<>(first.queries());
-            queries.addAll(root.queries());
-            result = new Search.Result(queries, first.questionParts(),
-                    candidates.values().stream().limit(limit).toList());
+            result = first.append(root, candidates.values().stream().limit(limit).toList());
             remaining--;
         }
         var evidence = new LinkedHashMap<Passage, Search.Hit>();
@@ -63,8 +59,6 @@ final class DependentSearch {
                 break;
             }
             var further = search.find(step.query(), limit, false, step.anchor());
-            var queries = new ArrayList<>(result.queries());
-            queries.addAll(further.queries());
             var candidates = new LinkedHashMap<Passage, Search.Hit>();
             if (!further.hits().isEmpty()) {
                 if (step.evidence() != null) {
@@ -78,7 +72,7 @@ final class DependentSearch {
             result.hits().forEach(hit -> add(candidates, hit));
             var hits = candidates.values().stream().limit(limit).toList();
             boolean unchanged = hits.stream().allMatch(result.hits()::contains);
-            result = new Search.Result(queries, first.questionParts(), hits);
+            result = result.append(further, hits);
             if (unchanged) {
                 break;
             }

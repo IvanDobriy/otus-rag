@@ -156,7 +156,7 @@ final class DocumentIndex {
         return chunks;
     }
 
-    private static String sha256(byte[] input) {
+    static String sha256(byte[] input) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(input));
         } catch (NoSuchAlgorithmException error) {

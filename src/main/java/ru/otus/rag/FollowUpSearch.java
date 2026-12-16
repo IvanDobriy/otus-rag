@@ -7,7 +7,6 @@ import dev.langchain4j.model.chat.ChatModel;
 import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.Set;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
@@ -81,9 +80,7 @@ final class FollowUpSearch {
                 .forEach(hit -> add(candidates, hit));
         first.hits().forEach(hit -> add(candidates, hit));
         further.hits().forEach(hit -> add(candidates, hit));
-        var queries = new ArrayList<>(first.queries());
-        queries.addAll(further.queries());
-        return new Search.Result(queries, first.questionParts(), candidates.values().stream().limit(limit).toList());
+        return first.append(further, candidates.values().stream().limit(limit).toList());
     }
 
     private String surname(String question) {

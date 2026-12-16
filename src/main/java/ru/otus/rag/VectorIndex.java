@@ -16,14 +16,15 @@ final class VectorIndex {
     private final double minScore;
     private final InMemoryEmbeddingStore<TextSegment> store = new InMemoryEmbeddingStore<>();
 
-    VectorIndex(List<DocumentIndex.Chunk> chunks, EmbeddingModel model, double minScore) {
+    VectorIndex(List<DocumentIndex.Chunk> chunks, EmbeddingModel model, double minScore, EmbeddingCache cache) {
         this.model = model;
         this.minScore = minScore;
         for (int start = 0; start < chunks.size(); start += BATCH_SIZE) {
             var segments = chunks.subList(start, Math.min(start + BATCH_SIZE, chunks.size())).stream()
                     .map(chunk -> TextSegment.from(chunk.text(), Metadata.from(FILE, chunk.file())))
                     .toList();
-            store.addAll(model.embedAll(segments).content(), segments);
+            var embeddings = cache == null ? model.embedAll(segments).content() : cache.embed(segments, model);
+            store.addAll(embeddings, segments);
         }
     }
 

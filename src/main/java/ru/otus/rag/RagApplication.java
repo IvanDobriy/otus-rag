@@ -14,7 +14,7 @@ public class RagApplication {
     }
 
     @ConfigurationProperties("rag.embedding")
-    public record EmbeddingSettings(String baseUrl, String model, double minScore) {}
+    public record EmbeddingSettings(String baseUrl, String model, double minScore, boolean cache) {}
 
     @ConfigurationProperties("rag")
     public record Settings(Path docs, Path index, Path log, Search.Ranking ranking, boolean stemming,

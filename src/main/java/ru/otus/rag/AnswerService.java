@@ -53,7 +53,7 @@ class AnswerService {
         this.limit = settings.maxResults();
         this.followUp = followUp;
         this.mapper = mapper;
-        this.adaptiveContext = adaptiveContext && settings.ranking() == Search.Ranking.BM25;
+        this.adaptiveContext = adaptiveContext && settings.ranking().usesBm25();
         this.stemming = settings.stemming();
     }
 
@@ -62,6 +62,7 @@ class AnswerService {
         String timestamp = Instant.now().toString();
         List<Search.Hit> found = List.of();
         List<String> queries = List.of();
+        List<SearchGraph.Node> graph = List.of();
         List<QueryLog.Retrieved> context = new ArrayList<>();
         List<String> sources = List.of();
         String answer = "Не удалось получить ответ от модели";
@@ -75,6 +76,7 @@ class AnswerService {
             }
             found = result.hits();
             queries = result.queries();
+            graph = result.graph();
             StringBuilder prompt = new StringBuilder("Вопрос или фрагменты письма с вопросом:\n")
                     .append(String.join("\n[…]\n", result.questionParts())).append("\n\nДокументы:\n");
             int remaining = 14500 - bytes(prompt.toString());
@@ -126,7 +128,7 @@ class AnswerService {
             return answer;
         } finally {
             log.append(new QueryLog.Entry(timestamp, question, queries, found, context, answer, sources,
-                    listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)));
+                    listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start), graph));
         }
     }
 

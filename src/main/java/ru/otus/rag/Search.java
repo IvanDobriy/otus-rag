@@ -3,6 +3,7 @@ package ru.otus.rag;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -11,10 +12,29 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 final class Search {
-    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING }
+    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING, HYBRID;
+
+        boolean usesBm25() {
+            return this == BM25 || this == HYBRID;
+        }
+    }
 
     record Hit(String file, String text, double score) {}
-    record Result(List<String> queries, List<String> questionParts, List<Hit> hits) {}
+    record Result(List<String> queries, List<String> questionParts, List<Hit> hits, List<SearchGraph.Node> graph) {
+        Result(List<String> queries, List<String> questionParts, List<Hit> hits) {
+            this(queries, questionParts, hits, List.of());
+        }
+
+        Result append(Result step, List<Hit> combined) {
+            var allQueries = new ArrayList<>(queries);
+            allQueries.addAll(step.queries());
+            var nodes = new ArrayList<>(graph);
+            for (var node : step.graph()) {
+                nodes.add(nodes.isEmpty() ? node : node.after(nodes.size()));
+            }
+            return new Result(allQueries, questionParts, combined, nodes);
+        }
+    }
     record Terms(Map<String, Integer> counts, int length) {}
     private record Indexed(Passage passage, Terms terms) {}
     private record Passage(String file, String text) {}
@@ -29,6 +49,7 @@ final class Search {
             "есть", "был", "была", "были", "его", "она", "они", "чем", "при", "над", "так", "из", "по",
             "же", "до", "на", "за", "от", "об", "под", "про", "который", "сколько");
 
+    private final Map<Passage, Passage> csvSources = new HashMap<>();
     private final Ranking ranking;
     private final VectorIndex vectors;
     private final boolean stemming;
@@ -49,7 +70,10 @@ final class Search {
         this.stemming = stemming;
         this.questionBoost = questionBoost;
         documents = chunks.stream().map(chunk -> {
-            var copy = ranking == Ranking.BM25 && csvLabels ? chunk.cached().copy() : null;
+            var copy = ranking.usesBm25() && csvLabels ? chunk.cached().copy() : null;
+            if (copy != null && vectors != null) {
+                csvSources.put(new Passage(chunk.file(), chunk.text()), new Passage(chunk.file(), copy.sourceText()));
+            }
             Terms terms = copy == null
                     ? (stemming ? chunk.cached().stemmed() : chunk.cached().exact())
                     : (stemming ? copy.stemmed() : copy.exact());
@@ -120,7 +144,52 @@ final class Search {
             bestParts = bestParts.stream().filter(part -> part >= windows).toList();
         }
         var selected = parts.size() <= 1 ? parts : bestParts.stream().limit(2).sorted().map(parts::get).toList();
-        return new Result(queries, selected, best.stream().map(Candidate::hit).toList());
+        var hits = best.stream().map(Candidate::hit).toList();
+        if (literal || ranking != Ranking.HYBRID) {
+            return new Result(queries, selected, hits);
+        }
+        if (selected.isEmpty()) {
+            selected = parts.subList(0, windows);
+        }
+        String query = String.join("\n", selected);
+        var matches = new LinkedHashSet<Passage>();
+        for (var window : vectors.find(selected, limit)) {
+            for (Hit hit : window) {
+                var passage = new Passage(hit.file(), hit.text());
+                var source = csvSources.getOrDefault(passage, passage);
+                if (requiredTerms.isEmpty() || words(source.text(), stemming).containsAll(requiredTerms)) {
+                    matches.add(source);
+                }
+            }
+        }
+        var routed = fuse(hits, matches, limit);
+        var node = new SearchGraph.Node(1, null, query, SearchGraph.classify(query, requiredText),
+                true, hits.size(), matches.size(), routed.size());
+        return new Result(queries, selected, routed, List.of(node));
+    }
+
+    private static List<Hit> fuse(List<Hit> lexical, Set<Passage> semantic, int limit) {
+        // Stable sort preserves vector order when reciprocal scores tie.
+        var scores = new LinkedHashMap<Passage, Double>();
+        addRanks(scores, semantic);
+        var passages = new LinkedHashSet<Passage>();
+        for (var hit : lexical) {
+            passages.add(new Passage(hit.file(), hit.text()));
+        }
+        addRanks(scores, passages);
+        return scores.entrySet().stream()
+                .sorted(Map.Entry.<Passage, Double>comparingByValue().reversed())
+                .limit(limit)
+                .map(entry -> new Hit(entry.getKey().file(), entry.getKey().text(), entry.getValue()))
+                .toList();
+    }
+
+    private static void addRanks(Map<Passage, Double> scores, Set<Passage> passages) {
+        int rank = 1;
+        for (var passage : passages) {
+            scores.merge(passage, 1.0 / (60 + rank), Double::sum);
+            rank++;
+        }
     }
 
     private static void offer(Map<Passage, Candidate> candidates,

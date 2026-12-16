@@ -29,9 +29,11 @@ VARIANTS = {
                           "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true",
                           "RAG_ADAPTIVE_CONTEXT": "true"},
     "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                  "RAG_QUESTION_BOOST": "2.0"},
+                  "RAG_QUESTION_BOOST": "2.0", "EMBEDDING_CACHE": "true"},
 }
 VARIANTS["bm25-csv-dependent"] = {**VARIANTS["bm25-csv-follow-up"], "RAG_DEPENDENT_SEARCH": "true"}
+VARIANTS["hybrid"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "hybrid"}
+VARIANTS["embedding-uncached"] = {**VARIANTS["embedding"], "EMBEDDING_CACHE": "false"}
 
 
 def wait_for_port(url, process, timeout=60):

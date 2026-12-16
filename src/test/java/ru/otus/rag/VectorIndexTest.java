@@ -25,7 +25,7 @@ class VectorIndexTest {
         });
         var chunks = List.of(new DocumentIndex.Chunk("weather.md", "Снег"),
                 new DocumentIndex.Chunk("archive.md", "Сейф хранится в архиве."));
-        var index = new VectorIndex(chunks, model, 0.6);
+        var index = new VectorIndex(chunks, model, 0.6, null);
         var search = new Search(chunks, Search.Ranking.EMBEDDING, true, 2, index, false);
 
         var result = search.find("Где находится хранилище?", 6, false);
