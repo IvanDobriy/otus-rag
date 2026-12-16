@@ -43,11 +43,13 @@ class AnswerService {
     private final boolean adaptiveContext;
     private final boolean stemming;
     private final boolean checkEvidence;
+    private final boolean cascade;
 
     AnswerService(Search search, ChatModel model, ModelUsageListener listener, QueryLog log,
                   RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper,
                   @Value("${rag.adaptive-context}") boolean adaptiveContext,
                   @Value("${rag.check-evidence}") boolean checkEvidence) {
+        this.cascade = settings.ranking() == Search.Ranking.CASCADE;
         this.checkEvidence = checkEvidence && settings.ranking().hybrid();
         this.search = search;
         this.model = model;
@@ -71,6 +73,7 @@ class AnswerService {
         String rawAnswer = null;
         String refusalReason = "processing_error";
         boolean repaired = false;
+        boolean evidenceChecked = false;
         String answer = "Не удалось получить ответ от модели";
         try {
             var result = search.find(question, limit, grep);
@@ -99,7 +102,11 @@ class AnswerService {
                     context.add(new QueryLog.Retrieved(hit.file(), hit.text(), hit.score(), rank));
                 }
             }
-            if (checkEvidence && !grep && !context.isEmpty()) {
+            if (checkEvidence && !grep && !context.isEmpty()
+                    && (!cascade || !context.getFirst().file().equals(found.getFirst().file())
+                    || !context.getFirst().chunk_text().equals(found.getFirst().text())
+                    || !Cascade.confident(result, stemming))) {
+                evidenceChecked = true;
                 var selected = EvidenceCheck.select(model, mapper, prompt.toString(), context);
                 context = EvidenceCheck.resolve(result.stepHits(), context, selected);
                 prompt.setLength(headerLength);
@@ -161,7 +168,7 @@ class AnswerService {
         } finally {
             log.append(new QueryLog.Entry(timestamp, question, queries, found, context, answer, sources,
                     listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start), graph,
-                    rawAnswer, refusalReason, repaired));
+                    rawAnswer, refusalReason, repaired, evidenceChecked));
         }
     }
 

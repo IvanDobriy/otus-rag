@@ -12,14 +12,18 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 final class Search {
-    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING, HYBRID, LATE_FUSION, FACT_FUSION;
+    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING, HYBRID, LATE_FUSION, FACT_FUSION, CASCADE;
 
         boolean hybrid() {
             return this == HYBRID || deferred();
         }
 
         boolean deferred() {
-            return this == LATE_FUSION || this == FACT_FUSION;
+            return this == LATE_FUSION || factExpansion();
+        }
+
+        boolean factExpansion() {
+            return this == FACT_FUSION || this == CASCADE;
         }
 
         boolean usesBm25() {
@@ -86,7 +90,7 @@ final class Search {
         this.vectors = vectors;
         this.stemming = stemming;
         this.questionBoost = questionBoost;
-        if (ranking == Ranking.FACT_FUSION) {
+        if (ranking.factExpansion()) {
             for (var chunk : chunks) {
                 if (chunk.text().startsWith("# ")) {
                     titles.putIfAbsent(chunk.file(), chunk.text().lines().findFirst().orElseThrow().substring(2));
@@ -201,10 +205,13 @@ final class Search {
         if (!ranking.deferred() || result.graph().isEmpty()) {
             return result;
         }
+        if (ranking == Ranking.CASCADE && Cascade.confident(result, stemming)) {
+            return result;
+        }
         var inputs = new LinkedHashSet<>(result.questionParts());
         result.graph().stream().skip(1).map(SearchGraph.Node::query).forEach(inputs::add);
         if (result.graph().size() > 1 && !result.hits().isEmpty()) {
-            if (ranking == Ranking.FACT_FUSION) {
+            if (ranking.factExpansion()) {
                 String refined = FactQuery.refine(result, titles);
                 if (!refined.isBlank()) {
                     inputs.add(refined);

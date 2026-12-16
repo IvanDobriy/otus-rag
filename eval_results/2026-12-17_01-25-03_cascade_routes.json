@@ -1,0 +1,1215 @@
+{
+  "source": "2026-12-17_01-25-03_cascade.json",
+  "rows": {
+    "Q1": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто и когда основал Институт плоской космологии?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2704,
+        "output": 45,
+        "total": 2749
+      },
+      "latency_ms": 24180,
+      "selected": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "01_obzor/chastye_voprosy.md",
+        "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+        "README.md",
+        "01_obzor/chastye_voprosy.md",
+        "02_teoriya/modeli_formy_ploskosti.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Институт плоской космологии был основан Аркадием Никаноровичем Квадратовым 12 марта 1889 года [1][5].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "01_obzor/chastye_voprosy.md"
+      ]
+    },
+    "Q2": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Каково актуальное значение постоянной Разбегания H₂?",
+          "type": "CURRENT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Каково актуальное значение постоянной Разбегания H₂?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4261,
+        "output": 110,
+        "total": 4371
+      },
+      "latency_ms": 51641,
+      "selected": [
+        "01_obzor/glossariy.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "04_persony/hordova_inna_igorevna.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Актуальное значение постоянной Разбегания H₂ равно 64,9 ± 1,3 кпл·т⁻¹·Мпл⁻¹ [1][2]. Оно было получено в 2019 году проектом ТОНКИЙ ЛУЧ под руководством Инны Хордовой и утверждено учёным советом в ноябре 2022 года [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "01_obzor/glossariy.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ]
+    },
+    "Q3": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько лет Плоскости?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько лет Плоскости?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2855,
+        "output": 32,
+        "total": 2887
+      },
+      "latency_ms": 35435,
+      "selected": [
+        "01_obzor/chastye_voprosy.md",
+        "01_obzor/chastye_voprosy.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "02_teoriya/modeli_formy_ploskosti.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Плоскость имеет возраст 13,4 ± 0,3 миллиарда оборотов [1][2][4][5].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "01_obzor/chastye_voprosy.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ]
+    },
+    "Q4": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 0.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2840,
+        "output": 103,
+        "total": 2943
+      },
+      "latency_ms": 43295,
+      "selected": [
+        "03_istoriya/delo_parallelepipedova.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "02_teoriya/tolshchina_ploskosti.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/chastye_voprosy.md",
+        "01_obzor/glossariy.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Верхняя граница толщины Плоскости — 3·10⁻⁴¹ плинта [1]. Эта оценка была получена в 2021 году Точкиным и Диагоналевым по данным Периметра-1 и толщиномера ТМ-7 [2]. В документах указано, что эта граница является действующей и подтверждена в источнике [6].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "03_istoriya/delo_parallelepipedova.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q5": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 0.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2888,
+        "output": 79,
+        "total": 2967
+      },
+      "latency_ms": 41028,
+      "selected": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/obzor_obhod2_config.json",
+        "07_dannye/konstanty_redakciya_1974.csv",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Расстояние до Туманности Штрих составляет 2,30 Мпл [1] и 2,5 Мпл [4]. В документах указано, что по современным данным расстояние составляет 2,30 Мпл [1], а в таблице 1974 года — 2,5 Мпл [4].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "07_dannye/konstanty_redakciya_1974.csv"
+      ]
+    },
+    "Q6": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 6399,
+        "output": 164,
+        "total": 6563
+      },
+      "latency_ms": 76068,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Кошку, которая живёт на обсерватории «Касательная», зовут Абсцисса [1]. Это питомица смотрителя Т. Л. Абсциссова [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md"
+      ]
+    },
+    "Q7": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова апертура телескопа Отрезок-3М?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова апертура телескопа Отрезок-3М?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3152,
+        "output": 28,
+        "total": 3180
+      },
+      "latency_ms": 37742,
+      "selected": [
+        "08_specifikacii/otrezok-3m_specifikaciya.txt",
+        "01_obzor/chastye_voprosy.md",
+        "08_specifikacii/otrezok-3_pasport.md",
+        "07_dannye/katalog_ploskih_galaktik_chast2.csv",
+        "01_obzor/chastye_voprosy.md",
+        "08_specifikacii/otrezok-3_pasport.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Апертура телескопа Отрезок-3М составляет 16,2 плинта [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "08_specifikacii/otrezok-3m_specifikaciya.txt"
+      ]
+    },
+    "Q8": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто руководил проектом ТОНКИЙ ЛУЧ?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2517,
+        "output": 26,
+        "total": 2543
+      },
+      "latency_ms": 20467,
+      "selected": [
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "05_nablyudeniya/obhod-1_itogovyy_otchet_2021.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "06_protokoly/spor_cilindristy_i_listoviki.md",
+        "04_persony/hordova_inna_igorevna.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Проект ТОНКИЙ ЛУЧ руководил Инна Хордова [1][2][6].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "04_persony/hordova_inna_igorevna.md"
+      ]
+    },
+    "Q9": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "директор руководитель срок директорства годы жизни полномочий",
+          "type": "DESCRIPTIVE",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\nдиректор руководитель срок директорства годы жизни полномочий\nКто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\n| Должности | директор ИПК (12.03.1889 – 27.01.1921) |",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 5021,
+        "output": 28,
+        "total": 5049
+      },
+      "latency_ms": 51938,
+      "selected": [
+        "08_specifikacii/perimetr-1_pasport.md",
+        "08_specifikacii/direktora_instituta.md",
+        "07_dannye/sotrudniki_2025.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "{\"event_year\":2011,\"event_source\":1}",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "08_specifikacii/direktora_instituta.md",
+        "08_specifikacii/perimetr-1_pasport.md"
+      ]
+    },
+    "Q10": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "живёт кошка Абсцисса?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?\nживёт кошка Абсцисса?\nНа какой высоте над Плоским морем находится обсерватория «Касательная»?\nПричина: кошка Абсцисса (питомица смотрителя Т.",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 8498,
+        "output": 260,
+        "total": 8758
+      },
+      "latency_ms": 108429,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv",
+        "01_obzor/chastye_voprosy.md",
+        "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "12_byt/poselok_kasatelnaya_spravochnik_priezzhego.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Обсерватория, где живёт кошка Абсцисса, — это «Касательная», расположенная на высоте 2870 плинтов над Плоским морем [5]. Кошка Абсцисса — питомица смотрителя Т. Л. Абсциссова, который работает на обсерватории «Касательная» [1]. Высота указана в документе [5] и подтверждена в таблице [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv"
+      ]
+    },
+    "Q11": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Треугольниковой родилась родился",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\nТреугольниковой родилась родился\nСколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\n- **17 октября 1978** — первый свет телескопа Отрезок-3 на Касательной (апертура 14,0 плинта).",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4969,
+        "output": 71,
+        "total": 5040
+      },
+      "latency_ms": 55357,
+      "selected": [
+        "04_persony/treugolnikova_evdokiya_stepanovna.md",
+        "08_specifikacii/otrezok-3_pasport.md",
+        "07_dannye/hronologiya.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "{\n  \"birth\": \"1902-12-08\",\n  \"event\": \"1978-10-17\",\n  \"birth_source\": 1,\n  \"event_source\": 2\n}",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "04_persony/treugolnikova_evdokiya_stepanovna.md",
+        "08_specifikacii/otrezok-3_pasport.md"
+      ]
+    },
+    "Q12": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько миллионов квадрублей составила статья «Фонд оплаты труда» в бюджете 2021 года?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько миллионов квадрублей составила статья «Фонд оплаты труда» в бюджете 2021 года?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 6223,
+        "output": 55,
+        "total": 6278
+      },
+      "latency_ms": 66167,
+      "selected": [
+        "07_dannye/byudzhet_2015_2025.csv",
+        "07_dannye/byudzhet_2015_2025.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Статья «Фонд оплаты труда» в бюджете 2021 года составила 20.3 миллиона квадрублей [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "07_dannye/byudzhet_2015_2025.csv"
+      ]
+    },
+    "Q13": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "latency_ms": 59960,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "На Отрезке-3М в 2016 году было отработано 205 ночей [2].",
+      "refusal_reason": null,
+      "citation_repaired": true,
+      "sources": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    },
+    "Q14": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова длительность одной экспозиции в обзоре ОБХОД-2, и сколько экспозиций делают на поле?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова длительность одной экспозиции в обзоре ОБХОД-2, и сколько экспозиций делают на поле?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4306,
+        "output": 57,
+        "total": 4363
+      },
+      "latency_ms": 48339,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Длительность одной экспозиции в обзоре ОБХОД-2 — 512 тиков [2]. На поле делают три экспозиции [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md"
+      ]
+    },
+    "Q15": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Где прошли 101-е Чтения Квадратова?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Где прошли 101-е Чтения Квадратова?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4112,
+        "output": 46,
+        "total": 4158
+      },
+      "latency_ms": 46615,
+      "selected": [
+        "07_dannye/chteniya_kvadratova.yaml"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "101-е Чтения Квадратова прошли в городе Верхний Угол в Городском доме учёных [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "07_dannye/chteniya_kvadratova.yaml"
+      ]
+    },
+    "Q16": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько денег выделил Учёный совет на замену дуги купола Касательной и каким решением?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько денег выделил Учёный совет на замену дуги купола Касательной и каким решением?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2846,
+        "output": 92,
+        "total": 2938
+      },
+      "latency_ms": 43733,
+      "selected": [
+        "06_protokoly/spor_cilindristy_i_listoviki.md",
+        "04_persony/okruzhnova_serafima_olegovna.md",
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "08_specifikacii/otrezok-3m_specifikaciya.txt"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Учёный совет выделил 1,2 млн квадрублей на замену дуги купола Касательной по решению протокола № 2/2024 от 14 марта 2024 года [1][5][6]. Работы выполнены в апреле–мае 2024 года [1][6].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "06_protokoly/spor_cilindristy_i_listoviki.md",
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "08_specifikacii/otrezok-3m_specifikaciya.txt"
+      ]
+    },
+    "Q17": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На каком азимуте заедал купол Касательной в 2023 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "На каком азимуте заедал купол Касательной в 2023 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4928,
+        "output": 141,
+        "total": 5069
+      },
+      "latency_ms": 62337,
+      "selected": [
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Купол Касательной заедал при повороте через азимут 212° с 8 июля 2023 года [2]. Азимут 212° указан в прямом указании в докладе о проблеме дуги купола [1]. В документах нет информации о том, на каком азимуте заедал купол в 2023 году — только о том, что заедал с 8 июля по азимут 212° [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv",
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md"
+      ]
+    },
+    "Q18": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какую окружность цилиндра предполагает цилиндрическая модель Ромбова?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какую окружность цилиндра предполагает цилиндрическая модель Ромбова?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2608,
+        "output": 129,
+        "total": 2737
+      },
+      "latency_ms": 45397,
+      "selected": [
+        "02_teoriya/modeli_formy_ploskosti.md",
+        "02_teoriya/modeli_formy_ploskosti.md",
+        "01_obzor/glossariy.md",
+        "01_obzor/glossariy.md",
+        "02_teoriya/modeli_formy_ploskosti.md",
+        "02_teoriya/gravitaciya_v_dvuh_izmereniyah.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "Цилиндрическая модель Ромбова предполагает окружность цилиндра в 8 400 Мпл [4]. Эта оценка была сделана Ромбовым в 1991 году и подтверждена в докладе на 98-х Чтениях Квадратова в 2020 году [1]. В документах указано, что эта оценка не противоречит предложению, что окружность цилиндра должна быть больше 800 Мпл [6].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "01_obzor/glossariy.md",
+        "02_teoriya/modeli_formy_ploskosti.md",
+        "02_teoriya/gravitaciya_v_dvuh_izmereniyah.md"
+      ]
+    },
+    "Q19": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько рукавов у ПГ-1313 «Ересь», кто и когда её открыл?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько рукавов у ПГ-1313 «Ересь», кто и когда её открыл?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2856,
+        "output": 52,
+        "total": 2908
+      },
+      "latency_ms": 38238,
+      "selected": [
+        "02_teoriya/zakon_pentagonova.md",
+        "02_teoriya/zakon_pentagonova.md",
+        "04_persony/okruzhnova_serafima_olegovna.md",
+        "04_persony/pentagonov_lev_arkadevich.md",
+        "04_persony/pentagonov_lev_arkadevich.md",
+        "04_persony/okruzhnova_serafima_olegovna.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "У ПГ-1313 «Ересь» было четыре рукава. Галактику открыл Пентагонов Лев Аркадьевич 19 сентября 1985 года [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "02_teoriya/zakon_pentagonova.md"
+      ]
+    },
+    "Q20": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какую температуру реликтового гула зарегистрировали при открытии в 1964 году и кто?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какую температуру реликтового гула зарегистрировали при открытии в 1964 году и кто?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4913,
+        "output": 101,
+        "total": 5014
+      },
+      "latency_ms": 58404,
+      "selected": [
+        "02_teoriya/reliktovyy_gul.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "В 1964 году техник Савва Точкин и Евдокия Треугольникова на радиотелескопе «Луч» обсерватории Нормаль зарегистрировали шум с температурой 3,4 пК [1]. Это значение указано в таблице измерений за 1964 год [1].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "02_teoriya/reliktovyy_gul.md"
+      ]
+    },
+    "Q21": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "В каком томе и на каких страницах «Плоских писем» опубликована граница толщины 2021 года?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "В каком томе и на каких страницах «Плоских писем» опубликована граница толщины 2021 года?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4553,
+        "output": 100,
+        "total": 4653
+      },
+      "latency_ms": 55213,
+      "selected": [
+        "07_dannye/publikacii_ipk.csv",
+        "02_teoriya/tolshchina_ploskosti.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Граница толщины 2021 года опубликована в «Плоских письмах», том 72, страницы 1–9 [1]. Авторы — М. С. Точкин, К. А. Диагоналев [1]. Результат описан в методе 2021 года в документе [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "07_dannye/publikacii_ipk.csv",
+        "02_teoriya/tolshchina_ploskosti.md"
+      ]
+    },
+    "Q22": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько тиков в сутках Обода и сколько суток в обороте?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько тиков в сутках Обода и сколько суток в обороте?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 2698,
+        "output": 80,
+        "total": 2778
+      },
+      "latency_ms": 39451,
+      "selected": [
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "08_specifikacii/edinicy_izmereniya.md",
+        "07_dannye/konstanty_redakciya_2022.csv",
+        "01_obzor/glossariy.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md"
+      ],
+      "evidence_checked": false,
+      "raw_answer": "В одном обороте Обода — 512 суток Обода, а в одной сутке Обода — 65 536 тиков [2]. Таким образом, в одном обороте Обода — 512 × 65 536 = 33 554 432 тиков [2].",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "08_specifikacii/edinicy_izmereniya.md"
+      ]
+    },
+    "Q23": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Как зовут собаку обсерватории «Нормаль»?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Как зовут собаку обсерватории «Нормаль»?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3065,
+        "output": 10,
+        "total": 3075
+      },
+      "latency_ms": 34850,
+      "selected": [],
+      "evidence_checked": true,
+      "raw_answer": null,
+      "refusal_reason": "no_context",
+      "citation_repaired": false,
+      "sources": []
+    },
+    "Q24": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какое значение постоянной Разбегания получил аппарат Периметр-2?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какое значение постоянной Разбегания получил аппарат Периметр-2?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3900,
+        "output": 143,
+        "total": 4043
+      },
+      "latency_ms": 52410,
+      "selected": [
+        "04_persony/hordova_inna_igorevna.md",
+        "01_obzor/glossariy.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "Значение постоянной Разбегания для аппарата Периметр-2 в документах не указано [1]. Для аппарата Периметр-1 оценка постоянной Разбегания в 2012 году составляла 65,7 ± 1,8 [1], а итог проекта ТОНКИЙ ЛУЧ (2016–2019) — H₂ = 64,9 ± 1,3 [2]. В документах нет прямого указания на значение для Периметр-2.",
+      "refusal_reason": null,
+      "citation_repaired": false,
+      "sources": [
+        "04_persony/hordova_inna_igorevna.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q25": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3885,
+        "output": 18,
+        "total": 3903
+      },
+      "latency_ms": 42433,
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "В документах нет ответа",
+      "refusal_reason": "model_refusal",
+      "citation_repaired": false,
+      "sources": []
+    },
+    "Q26": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "latency_ms": 60608,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ],
+      "evidence_checked": true,
+      "raw_answer": "На Отрезке-3М в 2016 году было отработано 205 ночей [2].",
+      "refusal_reason": null,
+      "citation_repaired": true,
+      "sources": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    }
+  }
+}

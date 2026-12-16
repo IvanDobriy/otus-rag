@@ -31,5 +31,5 @@ final class QueryLog {
                  java.util.List<Search.Hit> found, java.util.List<Retrieved> retrieved_chunks,
                  String answer, java.util.List<String> sources, ModelUsageListener.Usage token_usage,
                  long latency_ms, java.util.List<SearchGraph.Node> graph,
-                 String raw_answer, String refusal_reason, boolean citation_repaired) {}
+                 String raw_answer, String refusal_reason, boolean citation_repaired, boolean evidence_checked) {}
 }

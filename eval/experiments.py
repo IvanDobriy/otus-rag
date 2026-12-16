@@ -34,6 +34,7 @@ VARIANTS = {
 VARIANTS["bm25-csv-dependent"] = {**VARIANTS["bm25-csv-follow-up"], "RAG_DEPENDENT_SEARCH": "true"}
 VARIANTS["fact-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "fact_fusion"}
 VARIANTS["fact-checked"] = {**VARIANTS["fact-fusion"], "RAG_CHECK_EVIDENCE": "true"}
+VARIANTS["cascade"] = {**VARIANTS["fact-checked"], "RAG_RANKING": "cascade"}
 VARIANTS["late-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "late_fusion"}
 VARIANTS["hybrid"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "hybrid"}
 VARIANTS["embedding-uncached"] = {**VARIANTS["embedding"], "EMBEDDING_CACHE": "false"}
