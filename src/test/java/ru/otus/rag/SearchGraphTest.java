@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class SearchGraphTest {
@@ -71,5 +72,27 @@ class SearchGraphTest {
         assertEquals(List.of("data.csv", "extra.md", "other.md"),
                 result.hits().stream().map(Search.Hit::file).toList());
         assertEquals(copy.sourceText(), result.hits().getFirst().text());
+    }
+
+    @Test
+    void defersVectorSearchUntilTheGraphIsComplete() {
+        var late = new Search(List.of(new DocumentIndex.Chunk("a", "город Альфа")),
+                Search.Ranking.LATE_FUSION, true, 2, vectors, true);
+        var root = late.find("город", 2, false);
+        var step = late.find("Альфа", 2, false);
+        var graph = root.append(step, step.hits());
+        verifyNoInteractions(vectors);
+        var batch = List.of("город", "Альфа", "город\nгород Альфа");
+        var extra = new Search.Hit("b", "Бета", 0.9);
+        when(vectors.find(batch, 2)).thenReturn(List.of(List.of(extra, new Search.Hit("c", "Гамма", 0.85)),
+                List.of(new Search.Hit("a", "город Альфа", 0.8)), List.of()));
+        var result = late.finish(graph, 2);
+        verify(vectors).find(batch, 2);
+        assertEquals(List.of("a", "b"), result.hits().stream().map(Search.Hit::file).toList());
+        assertEquals(List.of(false, false, true), result.graph().stream().map(SearchGraph.Node::embedding).toList());
+        assertEquals(1.0 / 62 + 1.0 / 61, result.hits().getFirst().score(), 1e-10);
+        assertEquals(2, result.graph().getLast().parent());
+        assertEquals(root.questionParts(), result.questionParts());
+        assertEquals(List.of(root.hits(), step.hits()), result.stepHits());
     }
 }

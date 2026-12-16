@@ -42,10 +42,13 @@ class AnswerService {
     private final ObjectMapper mapper;
     private final boolean adaptiveContext;
     private final boolean stemming;
+    private final boolean checkEvidence;
 
     AnswerService(Search search, ChatModel model, ModelUsageListener listener, QueryLog log,
                   RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper,
-                  @Value("${rag.adaptive-context}") boolean adaptiveContext) {
+                  @Value("${rag.adaptive-context}") boolean adaptiveContext,
+                  @Value("${rag.check-evidence}") boolean checkEvidence) {
+        this.checkEvidence = checkEvidence && settings.ranking().hybrid();
         this.search = search;
         this.model = model;
         this.listener = listener;
@@ -65,6 +68,9 @@ class AnswerService {
         List<SearchGraph.Node> graph = List.of();
         List<QueryLog.Retrieved> context = new ArrayList<>();
         List<String> sources = List.of();
+        String rawAnswer = null;
+        String refusalReason = "processing_error";
+        boolean repaired = false;
         String answer = "Не удалось получить ответ от модели";
         try {
             var result = search.find(question, limit, grep);
@@ -74,11 +80,13 @@ class AnswerService {
             } else {
                 result = followUp.expandDependent(search, result, limit, grep, mapper);
             }
+            result = search.finish(result, limit);
             found = result.hits();
             queries = result.queries();
             graph = result.graph();
             StringBuilder prompt = new StringBuilder("Вопрос или фрагменты письма с вопросом:\n")
                     .append(String.join("\n[…]\n", result.questionParts())).append("\n\nДокументы:\n");
+            int headerLength = prompt.length();
             int remaining = 14500 - bytes(prompt.toString());
             List<Search.Hit> promptHits = adaptiveContext && !grep && kind == FollowUpSearch.Kind.NONE
                     ? AdaptiveContext.select(question, result, stemming) : found;
@@ -91,7 +99,17 @@ class AnswerService {
                     context.add(new QueryLog.Retrieved(hit.file(), hit.text(), hit.score(), rank));
                 }
             }
+            if (checkEvidence && !grep && !context.isEmpty()) {
+                var selected = EvidenceCheck.select(model, mapper, prompt.toString(), context);
+                context = EvidenceCheck.resolve(result.stepHits(), context, selected);
+                prompt.setLength(headerLength);
+                for (var hit : context) {
+                    prompt.append("\n[").append(hit.rank()).append("] ").append(hit.file())
+                            .append("\n").append(hit.chunk_text()).append("\n");
+                }
+            }
             if (context.isEmpty()) {
+                refusalReason = found.isEmpty() ? "no_hits" : "no_context";
                 answer = NO_ANSWER;
                 return answer;
             }
@@ -102,33 +120,48 @@ class AnswerService {
             if (kind != FollowUpSearch.Kind.NONE) {
                 request.responseFormat(ResponseFormat.JSON);
             }
-            String generated = model.chat(request.build()).aiMessage().text().strip();
+            rawAnswer = model.chat(request.build()).aiMessage().text();
+            String generated = rawAnswer == null ? "" : rawAnswer.strip();
             if (kind != FollowUpSearch.Kind.NONE) {
                 generated = LinkedEvidence.answer(mapper, kind, generated, context);
             }
             if (generated.isBlank() || generated.startsWith(NO_ANSWER)) {
+                refusalReason = kind != FollowUpSearch.Kind.NONE ? "linked_evidence_missing"
+                        : generated.isBlank() ? "empty_answer" : "model_refusal";
                 answer = NO_ANSWER;
                 return answer;
             }
+            String claim = REFERENCE.matcher(generated).replaceAll("").replaceAll(" +([.,;:])", "$1").strip();
             var cited = new LinkedHashSet<String>();
             var references = REFERENCE.matcher(generated);
+            boolean invalid = false;
             while (references.find()) {
                 int index = Integer.parseInt(references.group(1)) - 1;
                 if (index >= 0 && index < context.size()) {
                     cited.add(context.get(index).file());
+                } else {
+                    invalid = true;
                 }
             }
-            if (cited.isEmpty()) {
+            if (invalid && kind == FollowUpSearch.Kind.NONE) {
+                cited.clear();
+                CitationRepair.source(String.join("\n", result.questionParts()), claim, context).ifPresent(cited::add);
+                repaired = !cited.isEmpty();
+            }
+            if (cited.isEmpty() || claim.isBlank()) {
+                refusalReason = invalid ? "invalid_citation" : "missing_citation";
                 answer = NO_ANSWER;
                 return answer;
             }
+            refusalReason = null;
             sources = List.copyOf(cited);
-            answer = REFERENCE.matcher(generated).replaceAll("").replaceAll(" +([.,;:])", "$1").strip()
+            answer = claim
                     + "\n\nИсточники\n- " + String.join("\n- ", sources);
             return answer;
         } finally {
             log.append(new QueryLog.Entry(timestamp, question, queries, found, context, answer, sources,
-                    listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start), graph));
+                    listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start), graph,
+                    rawAnswer, refusalReason, repaired));
         }
     }
 

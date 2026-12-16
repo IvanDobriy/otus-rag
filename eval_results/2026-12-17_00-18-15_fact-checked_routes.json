@@ -1,0 +1,165 @@
+{
+  "source": "2026-12-17_00-18-15_fact-checked.json",
+  "rows": {
+    "Q9": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "директор руководитель срок директорства годы жизни полномочий",
+          "type": "DESCRIPTIVE",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\nдиректор руководитель срок директорства годы жизни полномочий\nКто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\n| Должности | директор ИПК (12.03.1889 – 27.01.1921) |",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 52179,
+      "token_usage": {
+        "input": 5021,
+        "output": 28,
+        "total": 5049
+      },
+      "sources": [
+        "08_specifikacii/direktora_instituta.md",
+        "08_specifikacii/perimetr-1_pasport.md"
+      ],
+      "raw_answer": "{\"event_year\":2011,\"event_source\":1}",
+      "citation_repaired": false,
+      "refusal_reason": null,
+      "selected": [
+        "08_specifikacii/perimetr-1_pasport.md",
+        "08_specifikacii/direktora_instituta.md",
+        "07_dannye/sotrudniki_2025.csv"
+      ]
+    },
+    "Q10": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "живёт кошка Абсцисса?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?\nживёт кошка Абсцисса?\nНа какой высоте над Плоским морем находится обсерватория «Касательная»?\nПричина: кошка Абсцисса (питомица смотрителя Т.",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 108581,
+      "token_usage": {
+        "input": 8498,
+        "output": 260,
+        "total": 8758
+      },
+      "sources": [
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv"
+      ],
+      "raw_answer": "Обсерватория, где живёт кошка Абсцисса, — это «Касательная», расположенная на высоте 2870 плинтов над Плоским морем [5]. Кошка Абсцисса — питомица смотрителя Т. Л. Абсциссова, который работает на обсерватории «Касательная» [1]. Высота указана в документе [5] и подтверждена в таблице [2].",
+      "citation_repaired": false,
+      "refusal_reason": null,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv",
+        "01_obzor/chastye_voprosy.md",
+        "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "12_byt/poselok_kasatelnaya_spravochnik_priezzhego.md"
+      ]
+    },
+    "Q11": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Треугольниковой родилась родился",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\nТреугольниковой родилась родился\nСколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\n- **17 октября 1978** — первый свет телескопа Отрезок-3 на Касательной (апертура 14,0 плинта).",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 56089,
+      "token_usage": {
+        "input": 4969,
+        "output": 71,
+        "total": 5040
+      },
+      "sources": [
+        "04_persony/treugolnikova_evdokiya_stepanovna.md",
+        "08_specifikacii/otrezok-3_pasport.md"
+      ],
+      "raw_answer": "{\n  \"birth\": \"1902-12-08\",\n  \"event\": \"1978-10-17\",\n  \"birth_source\": 1,\n  \"event_source\": 2\n}",
+      "citation_repaired": false,
+      "refusal_reason": null,
+      "selected": [
+        "04_persony/treugolnikova_evdokiya_stepanovna.md",
+        "08_specifikacii/otrezok-3_pasport.md",
+        "07_dannye/hronologiya.csv"
+      ]
+    }
+  }
+}

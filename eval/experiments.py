@@ -32,6 +32,9 @@ VARIANTS = {
                   "RAG_QUESTION_BOOST": "2.0", "EMBEDDING_CACHE": "true"},
 }
 VARIANTS["bm25-csv-dependent"] = {**VARIANTS["bm25-csv-follow-up"], "RAG_DEPENDENT_SEARCH": "true"}
+VARIANTS["fact-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "fact_fusion"}
+VARIANTS["fact-checked"] = {**VARIANTS["fact-fusion"], "RAG_CHECK_EVIDENCE": "true"}
+VARIANTS["late-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "late_fusion"}
 VARIANTS["hybrid"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "hybrid"}
 VARIANTS["embedding-uncached"] = {**VARIANTS["embedding"], "EMBEDDING_CACHE": "false"}
 
@@ -80,7 +83,7 @@ def run(args):
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
             env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false",
-                       RAG_ADAPTIVE_CONTEXT="false", RAG_DEPENDENT_SEARCH="false")
+                       RAG_CHECK_EVIDENCE="false", RAG_ADAPTIVE_CONTEXT="false", RAG_DEPENDENT_SEARCH="false")
             env.setdefault("EMBEDDING_BASE_URL", args.ollama)
             env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,

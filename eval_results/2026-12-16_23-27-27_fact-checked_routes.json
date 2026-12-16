@@ -1,0 +1,1003 @@
+{
+  "source": "2026-12-16_23-27-27_fact-checked.json",
+  "rows": {
+    "Q1": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто и когда основал Институт плоской космологии?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Кто и когда основал Институт плоской космологии?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3983,
+        "output": 82,
+        "total": 4065
+      },
+      "latency_ms": 48340,
+      "selected": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "01_obzor/chastye_voprosy.md",
+        "03_istoriya/istoriya_instituta.md"
+      ]
+    },
+    "Q2": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Каково актуальное значение постоянной Разбегания H₂?",
+          "type": "CURRENT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Каково актуальное значение постоянной Разбегания H₂?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4261,
+        "output": 110,
+        "total": 4371
+      },
+      "latency_ms": 52498,
+      "selected": [
+        "01_obzor/glossariy.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "04_persony/hordova_inna_igorevna.md"
+      ]
+    },
+    "Q3": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько лет Плоскости?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько лет Плоскости?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4417,
+        "output": 67,
+        "total": 4484
+      },
+      "latency_ms": 50484,
+      "selected": [
+        "01_obzor/chastye_voprosy.md",
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ]
+    },
+    "Q4": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 0.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4756,
+        "output": 114,
+        "total": 4870
+      },
+      "latency_ms": 58543,
+      "selected": [
+        "03_istoriya/delo_parallelepipedova.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q5": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 0.0,
+      "prompt_recall": 0.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3968,
+        "output": 65,
+        "total": 4033
+      },
+      "latency_ms": 46550,
+      "selected": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "07_dannye/konstanty_redakciya_1974.csv"
+      ]
+    },
+    "Q6": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 6399,
+        "output": 164,
+        "total": 6563
+      },
+      "latency_ms": 77803,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md"
+      ]
+    },
+    "Q7": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова апертура телескопа Отрезок-3М?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова апертура телескопа Отрезок-3М?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4035,
+        "output": 41,
+        "total": 4076
+      },
+      "latency_ms": 45417,
+      "selected": [
+        "08_specifikacii/otrezok-3m_specifikaciya.txt",
+        "08_specifikacii/otrezok-3_pasport.md"
+      ]
+    },
+    "Q8": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто руководил проектом ТОНКИЙ ЛУЧ?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Кто руководил проектом ТОНКИЙ ЛУЧ?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4872,
+        "output": 44,
+        "total": 4916
+      },
+      "latency_ms": 52651,
+      "selected": [
+        "02_teoriya/tonkiy_luch_itogi_2019.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q9": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "директор руководитель срок директорства годы жизни полномочий",
+          "type": "DESCRIPTIVE",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\nдиректор руководитель срок директорства годы жизни полномочий\nКто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\n| Должности | директор ИПК (12.03.1889 – 27.01.1921) |",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 0.5,
+      "answer_only_ok": false,
+      "token_usage": {
+        "input": 4504,
+        "output": 28,
+        "total": 4532
+      },
+      "latency_ms": 48223,
+      "selected": [
+        "08_specifikacii/direktora_instituta.md",
+        "07_dannye/sotrudniki_2025.csv"
+      ]
+    },
+    "Q10": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "живёт кошка Абсцисса?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?\nживёт кошка Абсцисса?\nНа какой высоте над Плоским морем находится обсерватория «Касательная»?\nПричина: кошка Абсцисса (питомица смотрителя Т.",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 8498,
+        "output": 260,
+        "total": 8758
+      },
+      "latency_ms": 108046,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv",
+        "01_obzor/chastye_voprosy.md",
+        "14_vokrug_instituta/ploskoe_more_prilivy_i_vodomernye_posty.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "12_byt/poselok_kasatelnaya_spravochnik_priezzhego.md"
+      ]
+    },
+    "Q11": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Треугольниковой родилась родился",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\nТреугольниковой родилась родился\nСколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\n- **17 октября 1978** — первый свет телескопа Отрезок-3 на Касательной (апертура 14,0 плинта).",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4543,
+        "output": 58,
+        "total": 4601
+      },
+      "latency_ms": 49632,
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md",
+        "07_dannye/hronologiya.csv"
+      ]
+    },
+    "Q12": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько миллионов квадрублей составила статья «Фонд оплаты труда» в бюджете 2021 года?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько миллионов квадрублей составила статья «Фонд оплаты труда» в бюджете 2021 года?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 6223,
+        "output": 55,
+        "total": 6278
+      },
+      "latency_ms": 65602,
+      "selected": [
+        "07_dannye/byudzhet_2015_2025.csv",
+        "07_dannye/byudzhet_2015_2025.csv"
+      ]
+    },
+    "Q13": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": false,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "latency_ms": 58843,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    },
+    "Q14": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова длительность одной экспозиции в обзоре ОБХОД-2, и сколько экспозиций делают на поле?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова длительность одной экспозиции в обзоре ОБХОД-2, и сколько экспозиций делают на поле?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4306,
+        "output": 57,
+        "total": 4363
+      },
+      "latency_ms": 47622,
+      "selected": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "05_nablyudeniya/instrukciya_nochnogo_nablyudatelya.md"
+      ]
+    },
+    "Q15": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Где прошли 101-е Чтения Квадратова?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Где прошли 101-е Чтения Квадратова?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4112,
+        "output": 46,
+        "total": 4158
+      },
+      "latency_ms": 45769,
+      "selected": [
+        "07_dannye/chteniya_kvadratova.yaml"
+      ]
+    },
+    "Q16": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько денег выделил Учёный совет на замену дуги купола Касательной и каким решением?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько денег выделил Учёный совет на замену дуги купола Касательной и каким решением?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4303,
+        "output": 110,
+        "total": 4413
+      },
+      "latency_ms": 51755,
+      "selected": [
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "06_protokoly/spor_cilindristy_i_listoviki.md",
+        "08_specifikacii/otrezok-3m_specifikaciya.txt"
+      ]
+    },
+    "Q17": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На каком азимуте заедал купол Касательной в 2023 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "На каком азимуте заедал купол Касательной в 2023 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4928,
+        "output": 141,
+        "total": 5069
+      },
+      "latency_ms": 60596,
+      "selected": [
+        "06_protokoly/protokol_uchenogo_soveta_2024-03-14.md",
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    },
+    "Q18": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какую окружность цилиндра предполагает цилиндрическая модель Ромбова?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какую окружность цилиндра предполагает цилиндрическая модель Ромбова?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4233,
+        "output": 127,
+        "total": 4360
+      },
+      "latency_ms": 54348,
+      "selected": [
+        "02_teoriya/modeli_formy_ploskosti.md",
+        "01_obzor/glossariy.md",
+        "02_teoriya/gravitaciya_v_dvuh_izmereniyah.md"
+      ]
+    },
+    "Q19": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько рукавов у ПГ-1313 «Ересь», кто и когда её открыл?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько рукавов у ПГ-1313 «Ересь», кто и когда её открыл?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3999,
+        "output": 59,
+        "total": 4058
+      },
+      "latency_ms": 45351,
+      "selected": [
+        "04_persony/pentagonov_lev_arkadevich.md",
+        "02_teoriya/zakon_pentagonova.md"
+      ]
+    },
+    "Q20": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какую температуру реликтового гула зарегистрировали при открытии в 1964 году и кто?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какую температуру реликтового гула зарегистрировали при открытии в 1964 году и кто?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4913,
+        "output": 101,
+        "total": 5014
+      },
+      "latency_ms": 57083,
+      "selected": [
+        "02_teoriya/reliktovyy_gul.md",
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ]
+    },
+    "Q21": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "В каком томе и на каких страницах «Плоских писем» опубликована граница толщины 2021 года?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "В каком томе и на каких страницах «Плоских писем» опубликована граница толщины 2021 года?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4553,
+        "output": 100,
+        "total": 4653
+      },
+      "latency_ms": 53757,
+      "selected": [
+        "07_dannye/publikacii_ipk.csv",
+        "02_teoriya/tolshchina_ploskosti.md"
+      ]
+    },
+    "Q22": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько тиков в сутках Обода и сколько суток в обороте?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько тиков в сутках Обода и сколько суток в обороте?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 4112,
+        "output": 52,
+        "total": 4164
+      },
+      "latency_ms": 46369,
+      "selected": [
+        "08_specifikacii/edinicy_izmereniya.md",
+        "07_dannye/konstanty_redakciya_2022.csv",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md"
+      ]
+    },
+    "Q23": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Как зовут собаку обсерватории «Нормаль»?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Как зовут собаку обсерватории «Нормаль»?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3065,
+        "output": 10,
+        "total": 3075
+      },
+      "latency_ms": 34858,
+      "selected": []
+    },
+    "Q24": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какое значение постоянной Разбегания получил аппарат Периметр-2?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какое значение постоянной Разбегания получил аппарат Периметр-2?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3900,
+        "output": 143,
+        "total": 4043
+      },
+      "latency_ms": 52541,
+      "selected": [
+        "04_persony/hordova_inna_igorevna.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q25": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": null,
+      "prompt_recall": null,
+      "answer_only_ok": true,
+      "token_usage": {
+        "input": 3885,
+        "output": 18,
+        "total": 3903
+      },
+      "latency_ms": 41894,
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md"
+      ]
+    },
+    "Q26": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "found_recall": 1.0,
+      "prompt_recall": 1.0,
+      "answer_only_ok": false,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "latency_ms": 59678,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    }
+  }
+}

@@ -31,7 +31,7 @@ class RagConfiguration {
         var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars(),
                 aliases, aliasKey);
         VectorIndex vectors = null;
-        if (settings.ranking() == Search.Ranking.EMBEDDING || settings.ranking() == Search.Ranking.HYBRID) {
+        if (settings.ranking() == Search.Ranking.EMBEDDING || settings.ranking().hybrid()) {
             String endpoint = openAiUrl(embedding.baseUrl());
             var model = OpenAiEmbeddingModel.builder()
                     .baseUrl(endpoint)

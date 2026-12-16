@@ -1,0 +1,171 @@
+{
+  "source": "2026-12-16_22-20-53_fact-fusion.json",
+  "rows": {
+    "Q6": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Как зовут кошку, которая живёт на обсерватории «Касательная»?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 71184,
+      "token_usage": {
+        "input": 5596,
+        "output": 153,
+        "total": 5749
+      },
+      "sources": [
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md"
+      ]
+    },
+    "Q9": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "директор руководитель срок директорства годы жизни полномочий",
+          "type": "DESCRIPTIVE",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\nдиректор руководитель срок директорства годы жизни полномочий\nКто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?\n| Должности | директор ИПК (12.03.1889 – 27.01.1921) |",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 37327,
+      "token_usage": {
+        "input": 3101,
+        "output": 15,
+        "total": 3116
+      },
+      "sources": [
+        "08_specifikacii/direktora_instituta.md",
+        "08_specifikacii/perimetr-1_pasport.md"
+      ]
+    },
+    "Q10": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "живёт кошка Абсцисса?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?\nживёт кошка Абсцисса?\nНа какой высоте над Плоским морем находится обсерватория «Касательная»?\nПричина: кошка Абсцисса (питомица смотрителя Т.",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 86657,
+      "token_usage": {
+        "input": 5658,
+        "output": 261,
+        "total": 5919
+      },
+      "sources": [
+        "01_obzor/populyarno_kak_rasstilaetsya_mir.md",
+        "05_nablyudeniya/zhurnal_kasatelnaya_2023.md",
+        "07_dannye/observatorii.csv"
+      ]
+    },
+    "Q11": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Треугольниковой родилась родился",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\nТреугольниковой родилась родился\nСколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\n- **17 октября 1978** — первый свет телескопа Отрезок-3 на Касательной (апертура 14,0 плинта).",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 42192,
+      "token_usage": {
+        "input": 3154,
+        "output": 58,
+        "total": 3212
+      },
+      "sources": [
+        "07_dannye/hronologiya.csv",
+        "03_istoriya/istoriya_instituta.md"
+      ]
+    }
+  }
+}

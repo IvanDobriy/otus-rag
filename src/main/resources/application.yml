@@ -9,6 +9,7 @@ rag:
   index: ${INDEX_FILE:index/chunks.json}
   log: ${QUERY_LOG:logs/queries.jsonl}
   ranking: ${RAG_RANKING:hybrid}
+  check-evidence: ${RAG_CHECK_EVIDENCE:false}
   adaptive-context: ${RAG_ADAPTIVE_CONTEXT:false}
   follow-up: ${RAG_FOLLOW_UP:false}
   dependent-search: ${RAG_DEPENDENT_SEARCH:false}

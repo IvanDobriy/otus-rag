@@ -3,7 +3,7 @@ package ru.otus.rag;
 import java.util.regex.Pattern;
 
 final class SearchGraph {
-    enum Type { EXACT, LINKED, CURRENT, DESCRIPTIVE }
+    enum Type { EXACT, LINKED, CURRENT, DESCRIPTIVE, FUSION }
 
     record Node(int id, Integer parent, String query, Type type, boolean embedding,
                 int bm25Count, int vectorCount, int resultCount) {

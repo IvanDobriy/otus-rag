@@ -1,0 +1,208 @@
+{
+  "source": "2026-12-16_22-54-39_fact-checked.json",
+  "rows": {
+    "Q4": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова верхняя граница толщины Плоскости?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 58763,
+      "token_usage": {
+        "input": 4756,
+        "output": 114,
+        "total": 4870
+      },
+      "sources": [
+        "03_istoriya/delo_parallelepipedova.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/glossariy.md"
+      ],
+      "selected": [
+        "03_istoriya/delo_parallelepipedova.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md",
+        "01_obzor/glossariy.md"
+      ]
+    },
+    "Q5": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Каково расстояние до Туманности Штрих?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 46612,
+      "token_usage": {
+        "input": 3968,
+        "output": 65,
+        "total": 4033
+      },
+      "sources": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "07_dannye/konstanty_redakciya_1974.csv"
+      ],
+      "selected": [
+        "04_persony/kvadratov_arkadiy_nikanorovich.md",
+        "07_dannye/konstanty_redakciya_1974.csv"
+      ]
+    },
+    "Q10": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "живёт кошка Абсцисса?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?\nживёт кошка Абсцисса?\nНа какой высоте над Плоским морем находится обсерватория «Касательная»?\nПричина: кошка Абсцисса (питомица смотрителя Т.",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 71023,
+      "token_usage": {
+        "input": 5640,
+        "output": 140,
+        "total": 5780
+      },
+      "sources": [],
+      "selected": []
+    },
+    "Q11": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?",
+          "type": "LINKED",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Треугольниковой родилась родился",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 24,
+          "vectorCount": 0,
+          "resultCount": 24
+        },
+        {
+          "id": 3,
+          "parent": 2,
+          "query": "Сколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\nТреугольниковой родилась родился\nСколько полных лет было Е. С. Треугольниковой в день первого света телескопа Отрезок-3?\n- **17 октября 1978** — первый свет телескопа Отрезок-3 на Касательной (апертура 14,0 плинта).",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 51274,
+      "token_usage": {
+        "input": 4543,
+        "output": 58,
+        "total": 4601
+      },
+      "sources": [
+        "07_dannye/hronologiya.csv",
+        "08_specifikacii/otrezok-3_pasport.md"
+      ],
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md",
+        "07_dannye/hronologiya.csv"
+      ]
+    },
+    "Q25": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 41943,
+      "token_usage": {
+        "input": 3885,
+        "output": 18,
+        "total": 3903
+      },
+      "sources": [],
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md"
+      ]
+    }
+  }
+}

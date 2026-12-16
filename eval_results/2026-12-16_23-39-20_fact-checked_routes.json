@@ -1,0 +1,120 @@
+{
+  "source": "2026-12-16_23-39-20_fact-checked.json",
+  "rows": {
+    "Q13": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 60072,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "sources": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ],
+      "raw_answer": "На Отрезке-3М в 2016 году было отработано 205 ночей [2].",
+      "citation_repaired": true,
+      "refusal_reason": null,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    },
+    "Q25": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Какова масса Туманности Штрих в штрихах?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 41892,
+      "token_usage": {
+        "input": 3885,
+        "output": 18,
+        "total": 3903
+      },
+      "sources": [],
+      "raw_answer": "В документах нет ответа",
+      "citation_repaired": false,
+      "refusal_reason": "model_refusal",
+      "selected": [
+        "08_specifikacii/otrezok-3_pasport.md"
+      ]
+    },
+    "Q26": {
+      "graph": [
+        {
+          "id": 1,
+          "parent": null,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "EXACT",
+          "embedding": false,
+          "bm25Count": 6,
+          "vectorCount": 0,
+          "resultCount": 6
+        },
+        {
+          "id": 2,
+          "parent": 1,
+          "query": "Сколько ночей было отработано на Отрезке-3М в 2016 году?",
+          "type": "FUSION",
+          "embedding": true,
+          "bm25Count": 6,
+          "vectorCount": 6,
+          "resultCount": 6
+        }
+      ],
+      "latency_ms": 59597,
+      "token_usage": {
+        "input": 5592,
+        "output": 40,
+        "total": 5632
+      },
+      "sources": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ],
+      "raw_answer": "На Отрезке-3М в 2016 году было отработано 205 ночей [2].",
+      "citation_repaired": true,
+      "refusal_reason": null,
+      "selected": [
+        "07_dannye/nablyudatelnye_nochi_kasatelnaya_2015_2024.csv"
+      ]
+    }
+  }
+}

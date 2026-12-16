@@ -12,15 +12,29 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 final class Search {
-    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING, HYBRID;
+    enum Ranking { SIMPLE, BM25, GREP, EMBEDDING, HYBRID, LATE_FUSION, FACT_FUSION;
+
+        boolean hybrid() {
+            return this == HYBRID || deferred();
+        }
+
+        boolean deferred() {
+            return this == LATE_FUSION || this == FACT_FUSION;
+        }
 
         boolean usesBm25() {
-            return this == BM25 || this == HYBRID;
+            return this == BM25 || hybrid();
         }
     }
 
     record Hit(String file, String text, double score) {}
-    record Result(List<String> queries, List<String> questionParts, List<Hit> hits, List<SearchGraph.Node> graph) {
+    record Result(List<String> queries, List<String> questionParts, List<Hit> hits, List<SearchGraph.Node> graph,
+                  List<List<Hit>> stepHits) {
+        Result(List<String> queries, List<String> questionParts, List<Hit> hits, List<SearchGraph.Node> graph) {
+            this(queries, questionParts, hits, graph,
+                    graph.isEmpty() || graph.getFirst().type() == SearchGraph.Type.FUSION ? List.of() : List.of(hits));
+        }
+
         Result(List<String> queries, List<String> questionParts, List<Hit> hits) {
             this(queries, questionParts, hits, List.of());
         }
@@ -32,7 +46,9 @@ final class Search {
             for (var node : step.graph()) {
                 nodes.add(nodes.isEmpty() ? node : node.after(nodes.size()));
             }
-            return new Result(allQueries, questionParts, combined, nodes);
+            var steps = new ArrayList<>(stepHits);
+            steps.addAll(step.stepHits());
+            return new Result(allQueries, questionParts, combined, nodes, List.copyOf(steps));
         }
     }
     record Terms(Map<String, Integer> counts, int length) {}
@@ -49,6 +65,7 @@ final class Search {
             "есть", "был", "была", "были", "его", "она", "они", "чем", "при", "над", "так", "из", "по",
             "же", "до", "на", "за", "от", "об", "под", "про", "который", "сколько");
 
+    private final Map<String, String> titles = new HashMap<>();
     private final Map<Passage, Passage> csvSources = new HashMap<>();
     private final Ranking ranking;
     private final VectorIndex vectors;
@@ -69,6 +86,13 @@ final class Search {
         this.vectors = vectors;
         this.stemming = stemming;
         this.questionBoost = questionBoost;
+        if (ranking == Ranking.FACT_FUSION) {
+            for (var chunk : chunks) {
+                if (chunk.text().startsWith("# ")) {
+                    titles.putIfAbsent(chunk.file(), chunk.text().lines().findFirst().orElseThrow().substring(2));
+                }
+            }
+        }
         documents = chunks.stream().map(chunk -> {
             var copy = ranking.usesBm25() && csvLabels ? chunk.cached().copy() : null;
             if (copy != null && vectors != null) {
@@ -145,13 +169,18 @@ final class Search {
         }
         var selected = parts.size() <= 1 ? parts : bestParts.stream().limit(2).sorted().map(parts::get).toList();
         var hits = best.stream().map(Candidate::hit).toList();
-        if (literal || ranking != Ranking.HYBRID) {
+        if (literal || !ranking.hybrid()) {
             return new Result(queries, selected, hits);
         }
         if (selected.isEmpty()) {
             selected = parts.subList(0, windows);
         }
         String query = String.join("\n", selected);
+        if (ranking.deferred()) {
+            var node = new SearchGraph.Node(1, null, query, SearchGraph.classify(query, requiredText),
+                    false, hits.size(), 0, hits.size());
+            return new Result(queries, selected, hits, List.of(node));
+        }
         var matches = new LinkedHashSet<Passage>();
         for (var window : vectors.find(selected, limit)) {
             for (Hit hit : window) {
@@ -166,6 +195,41 @@ final class Search {
         var node = new SearchGraph.Node(1, null, query, SearchGraph.classify(query, requiredText),
                 true, hits.size(), matches.size(), routed.size());
         return new Result(queries, selected, routed, List.of(node));
+    }
+
+    Result finish(Result result, int limit) {
+        if (!ranking.deferred() || result.graph().isEmpty()) {
+            return result;
+        }
+        var inputs = new LinkedHashSet<>(result.questionParts());
+        result.graph().stream().skip(1).map(SearchGraph.Node::query).forEach(inputs::add);
+        if (result.graph().size() > 1 && !result.hits().isEmpty()) {
+            if (ranking == Ranking.FACT_FUSION) {
+                String refined = FactQuery.refine(result, titles);
+                if (!refined.isBlank()) {
+                    inputs.add(refined);
+                }
+            } else {
+                inputs.add(result.graph().getFirst().query() + "\n" + result.hits().getFirst().text());
+            }
+        }
+        var batch = List.copyOf(inputs);
+        var windows = vectors.find(batch, limit);
+        var semantic = new LinkedHashSet<Passage>();
+        // Interleave ranks so a single expanded query cannot occupy the entire vector list.
+        for (int rank = 0; rank < limit && semantic.size() < limit; rank++) {
+            for (var window : windows) {
+                if (rank < window.size() && semantic.size() < limit) {
+                    var hit = window.get(rank);
+                    var raw = new Passage(hit.file(), hit.text());
+                    semantic.add(csvSources.getOrDefault(raw, raw));
+                }
+            }
+        }
+        var hits = fuse(result.hits(), semantic, limit);
+        var node = new SearchGraph.Node(1, null, String.join("\n", batch), SearchGraph.Type.FUSION,
+                true, result.hits().size(), semantic.size(), hits.size());
+        return result.append(new Result(batch, List.of(), hits, List.of(node)), hits);
     }
 
     private static List<Hit> fuse(List<Hit> lexical, Set<Passage> semantic, int limit) {
