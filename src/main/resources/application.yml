@@ -11,6 +11,7 @@ rag:
   ranking: ${RAG_RANKING:embedding}
   adaptive-context: ${RAG_ADAPTIVE_CONTEXT:false}
   follow-up: ${RAG_FOLLOW_UP:false}
+  dependent-search: ${RAG_DEPENDENT_SEARCH:false}
   csv-aliases: ${RAG_CSV_ALIASES:false}
   csv-labels: ${RAG_CSV_LABELS:true}
   stemming: ${RAG_STEMMING:true}

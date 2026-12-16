@@ -31,6 +31,7 @@ VARIANTS = {
     "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
                   "RAG_QUESTION_BOOST": "2.0"},
 }
+VARIANTS["bm25-csv-dependent"] = {**VARIANTS["bm25-csv-follow-up"], "RAG_DEPENDENT_SEARCH": "true"}
 
 
 def wait_for_port(url, process, timeout=60):
@@ -77,7 +78,7 @@ def run(args):
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
             env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false",
-                       RAG_ADAPTIVE_CONTEXT="false")
+                       RAG_ADAPTIVE_CONTEXT="false", RAG_DEPENDENT_SEARCH="false")
             env.setdefault("EMBEDDING_BASE_URL", args.ollama)
             env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,

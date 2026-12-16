@@ -51,17 +51,26 @@ class RagConfiguration {
 
     @Bean
     FollowUpSearch followUpSearch(RagApplication.Settings settings, ModelUsageListener listener,
-                                  @Value("${rag.follow-up}") boolean enabled) {
+                                  @Value("${rag.follow-up}") boolean enabled,
+                                  @Value("${rag.dependent-search}") boolean dependent) {
         ChatModel planner = enabled && settings.ranking() == Search.Ranking.BM25
                 ? chatBuilder(settings).maxTokens(80).timeout(Duration.ofSeconds(20)).listeners(listener).build()
                 : null;
-        return new FollowUpSearch(planner);
+        ChatModel dependentPlanner = dependent && settings.ranking() == Search.Ranking.BM25
+                ? chatBuilder(settings).maxTokens(220).timeout(Duration.ofSeconds(40))
+                        .responseFormat("json_object").listeners(listener).build()
+                : null;
+        return new FollowUpSearch(planner, dependentPlanner);
     }
 
     @Bean
     ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener,
-                       @Value("${rag.follow-up}") boolean followUp) {
+                       @Value("${rag.follow-up}") boolean followUp,
+                       @Value("${rag.dependent-search}") boolean dependent) {
         int timeout = followUp && settings.ranking() == Search.Ranking.BM25 ? 270 : 285;
+        if (dependent && settings.ranking() == Search.Ranking.BM25) {
+            timeout = 205;
+        }
         return chatBuilder(settings).maxTokens(250).timeout(Duration.ofSeconds(timeout)).listeners(listener).build();
     }
 

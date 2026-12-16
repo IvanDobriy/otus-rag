@@ -70,6 +70,8 @@ class AnswerService {
             var kind = followUp.kind(result, grep);
             if (kind != FollowUpSearch.Kind.NONE) {
                 result = followUp.expand(search, result, limit, kind);
+            } else {
+                result = followUp.expandDependent(search, result, limit, grep, mapper);
             }
             found = result.hits();
             queries = result.queries();

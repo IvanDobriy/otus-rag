@@ -1,5 +1,6 @@
 package ru.otus.rag;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
 import dev.langchain4j.model.chat.ChatModel;
@@ -32,8 +33,22 @@ final class FollowUpSearch {
 
     private final ChatModel planner;
 
+    private final ChatModel dependentPlanner;
+
     FollowUpSearch(ChatModel planner) {
+        this(planner, null);
+    }
+
+    FollowUpSearch(ChatModel planner, ChatModel dependentPlanner) {
         this.planner = planner;
+        this.dependentPlanner = dependentPlanner;
+    }
+
+    Search.Result expandDependent(Search search, Search.Result first, int limit, boolean grep, ObjectMapper mapper) {
+        if (dependentPlanner == null || grep || first.hits().isEmpty() || limit < 2) {
+            return first;
+        }
+        return DependentSearch.expand(search, first, limit, dependentPlanner, mapper);
     }
 
     Kind kind(Search.Result result, boolean grep) {
