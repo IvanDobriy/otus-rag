@@ -10,34 +10,6 @@ from urllib.request import urlopen
 
 
 ROOT = Path(__file__).resolve().parent.parent
-VARIANTS = {
-    # The first four entries each change one setting from the preceding entry.
-    "simple": {"RAG_RANKING": "simple", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
-    "bm25": {"RAG_RANKING": "bm25", "RAG_STEMMING": "false", "RAG_MAX_RESULTS": "6"},
-    "bm25-stem": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6"},
-    "bm25-stem-top1": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "1"},
-    # Isolate question-sentence weighting relative to bm25-stem.
-    "bm25-stem-focus": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                        "RAG_QUESTION_BOOST": "2.0"},
-    "bm25-csv-labels": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                        "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true"},
-    "bm25-csv-aliases": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                         "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_CSV_ALIASES": "true"},
-    "bm25-csv-follow-up": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                           "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true"},
-    "bm25-csv-adaptive": {"RAG_RANKING": "bm25", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                          "RAG_QUESTION_BOOST": "2.0", "RAG_CSV_LABELS": "true", "RAG_FOLLOW_UP": "true",
-                          "RAG_ADAPTIVE_CONTEXT": "true"},
-    "embedding": {"RAG_RANKING": "embedding", "RAG_STEMMING": "true", "RAG_MAX_RESULTS": "6",
-                  "RAG_QUESTION_BOOST": "2.0", "EMBEDDING_CACHE": "true"},
-}
-VARIANTS["bm25-csv-dependent"] = {**VARIANTS["bm25-csv-follow-up"], "RAG_DEPENDENT_SEARCH": "true"}
-VARIANTS["fact-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "fact_fusion"}
-VARIANTS["fact-checked"] = {**VARIANTS["fact-fusion"], "RAG_CHECK_EVIDENCE": "true"}
-VARIANTS["cascade"] = {**VARIANTS["fact-checked"], "RAG_RANKING": "cascade"}
-VARIANTS["late-fusion"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "late_fusion"}
-VARIANTS["hybrid"] = {**VARIANTS["bm25-csv-dependent"], "RAG_RANKING": "hybrid"}
-VARIANTS["embedding-uncached"] = {**VARIANTS["embedding"], "EMBEDDING_CACHE": "false"}
 
 
 def wait_for_port(url, process, timeout=60):
@@ -83,15 +55,11 @@ def run(args):
             if variant == "grep":
                 subprocess.run([*evaluate, "--baseline"], cwd=ROOT, check=True)
                 continue
-            env = dict(os.environ, RAG_QUESTION_BOOST="1.0", RAG_CSV_LABELS="false", RAG_CSV_ALIASES="false", RAG_FOLLOW_UP="false",
-                       RAG_CHECK_EVIDENCE="false", RAG_ADAPTIVE_CONTEXT="false", RAG_DEPENDENT_SEARCH="false")
+            env = os.environ.copy()
             env.setdefault("EMBEDDING_BASE_URL", args.ollama)
-            env.update(VARIANTS[variant])
             env.update(LLM_BASE_URL=f"http://127.0.0.1:{args.proxy_port}/v1", LLM_MODEL=args.model,
-                       SERVER_PORT=str(args.app_port), RAG_CHUNK_CHARS="1100",
+                       SERVER_PORT=str(args.app_port),
                        DOCS_DIR="docs", INDEX_FILE="index/chunks.json", QUERY_LOG="logs/queries.jsonl")
-            if variant == "bm25-csv-aliases":
-                env["INDEX_FILE"] = "index/chunks-csv-aliases.json"
             app = subprocess.Popen(["java", "-jar", str(args.jar.resolve())], cwd=ROOT, env=env)
             try:
                 url = f"http://127.0.0.1:{args.app_port}/ask"
@@ -127,7 +95,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     runner = commands.add_parser("run")
-    runner.add_argument("variant", nargs="+", choices=["grep", *VARIANTS])
+    runner.add_argument("variant", nargs="+", choices=["grep", "cascade"])
     runner.add_argument("--jar", type=Path, default=ROOT / "build/libs/simple-rag.jar")
     runner.add_argument("--model", default="qwen3:4b-instruct")
     runner.add_argument("--ollama", default="http://localhost:11434")

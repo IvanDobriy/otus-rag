@@ -13,7 +13,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -37,32 +36,21 @@ class AnswerService {
     private final ChatModel model;
     private final ModelUsageListener listener;
     private final QueryLog log;
-    private final int limit;
+    private static final int LIMIT = 6;
     private final FollowUpSearch followUp;
     private final ObjectMapper mapper;
-    private final boolean adaptiveContext;
-    private final boolean stemming;
-    private final boolean checkEvidence;
-    private final boolean cascade;
 
     AnswerService(Search search, ChatModel model, ModelUsageListener listener, QueryLog log,
-                  RagApplication.Settings settings, FollowUpSearch followUp, ObjectMapper mapper,
-                  @Value("${rag.adaptive-context}") boolean adaptiveContext,
-                  @Value("${rag.check-evidence}") boolean checkEvidence) {
-        this.cascade = settings.ranking() == Search.Ranking.CASCADE;
-        this.checkEvidence = checkEvidence && settings.ranking().hybrid();
+                  FollowUpSearch followUp, ObjectMapper mapper) {
         this.search = search;
         this.model = model;
         this.listener = listener;
         this.log = log;
-        this.limit = settings.maxResults();
         this.followUp = followUp;
         this.mapper = mapper;
-        this.adaptiveContext = adaptiveContext && settings.ranking().usesBm25();
-        this.stemming = settings.stemming();
     }
 
-    String answer(String question, boolean grep) {
+    String answer(String question) {
         long start = System.nanoTime();
         String timestamp = Instant.now().toString();
         List<Search.Hit> found = List.of();
@@ -76,14 +64,14 @@ class AnswerService {
         boolean evidenceChecked = false;
         String answer = "Не удалось получить ответ от модели";
         try {
-            var result = search.find(question, limit, grep);
-            var kind = followUp.kind(result, grep);
+            var result = search.find(question, LIMIT);
+            var kind = followUp.kind(result);
             if (kind != FollowUpSearch.Kind.NONE) {
-                result = followUp.expand(search, result, limit, kind);
+                result = followUp.expand(search, result, LIMIT, kind);
             } else {
-                result = followUp.expandDependent(search, result, limit, grep, mapper);
+                result = followUp.expandDependent(search, result, LIMIT, mapper);
             }
-            result = search.finish(result, limit);
+            result = search.finish(result, LIMIT);
             found = result.hits();
             queries = result.queries();
             graph = result.graph();
@@ -91,9 +79,7 @@ class AnswerService {
                     .append(String.join("\n[…]\n", result.questionParts())).append("\n\nДокументы:\n");
             int headerLength = prompt.length();
             int remaining = 14500 - bytes(prompt.toString());
-            List<Search.Hit> promptHits = adaptiveContext && !grep && kind == FollowUpSearch.Kind.NONE
-                    ? AdaptiveContext.select(question, result, stemming) : found;
-            for (var hit : promptHits) {
+            for (var hit : found) {
                 int rank = context.size() + 1;
                 String fragment = "\n[" + rank + "] " + hit.file() + "\n" + hit.text() + "\n";
                 if (bytes(fragment) <= remaining) {
@@ -102,10 +88,10 @@ class AnswerService {
                     context.add(new QueryLog.Retrieved(hit.file(), hit.text(), hit.score(), rank));
                 }
             }
-            if (checkEvidence && !grep && !context.isEmpty()
-                    && (!cascade || !context.getFirst().file().equals(found.getFirst().file())
+            if (!context.isEmpty()
+                    && (!context.getFirst().file().equals(found.getFirst().file())
                     || !context.getFirst().chunk_text().equals(found.getFirst().text())
-                    || !Cascade.confident(result, stemming))) {
+                    || !Cascade.confident(result))) {
                 evidenceChecked = true;
                 var selected = EvidenceCheck.select(model, mapper, prompt.toString(), context);
                 context = EvidenceCheck.resolve(result.stepHits(), context, selected);

@@ -6,7 +6,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,11 +18,10 @@ class AskController {
     }
 
     @PostMapping(value = "/ask", consumes = MediaType.TEXT_PLAIN_VALUE, produces = MediaType.TEXT_PLAIN_VALUE)
-    Callable<ResponseEntity<String>> ask(@RequestBody String question,
-                                         @RequestParam(defaultValue = "") String mode) {
+    Callable<ResponseEntity<String>> ask(@RequestBody String question) {
         return () -> {
             try {
-                return ResponseEntity.ok().contentType(TEXT).body(service.answer(question, "grep".equals(mode)));
+                return ResponseEntity.ok().contentType(TEXT).body(service.answer(question));
             } catch (RuntimeException error) {
                 // Let the server record the underlying failure and return plain text to the caller.
                 org.slf4j.LoggerFactory.getLogger(AskController.class).error("Request failed", error);

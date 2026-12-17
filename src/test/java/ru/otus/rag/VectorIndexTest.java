@@ -25,10 +25,13 @@ class VectorIndexTest {
         });
         var chunks = List.of(new DocumentIndex.Chunk("weather.md", "Снег"),
                 new DocumentIndex.Chunk("archive.md", "Сейф хранится в архиве."));
-        var index = new VectorIndex(chunks, model, 0.6, null);
-        var search = new Search(chunks, Search.Ranking.EMBEDDING, true, 2, index, false);
+        var cache = mock(EmbeddingCache.class);
+        when(cache.embed(anyList(), org.mockito.ArgumentMatchers.eq(model)))
+                .thenAnswer(call -> model.embedAll(call.getArgument(0)).content());
+        var index = new VectorIndex(chunks, model, 0.55, cache);
+        var search = new Search(chunks, index);
 
-        var result = search.find("Где находится хранилище?", 6, false);
+        var result = search.finish(search.find("Где находится хранилище?", 6), 6);
 
         assertEquals(1, result.hits().size());
         assertEquals("archive.md", result.hits().getFirst().file());

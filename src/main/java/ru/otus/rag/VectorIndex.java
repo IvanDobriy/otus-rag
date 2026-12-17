@@ -23,7 +23,7 @@ final class VectorIndex {
             var segments = chunks.subList(start, Math.min(start + BATCH_SIZE, chunks.size())).stream()
                     .map(chunk -> TextSegment.from(chunk.text(), Metadata.from(FILE, chunk.file())))
                     .toList();
-            var embeddings = cache == null ? model.embedAll(segments).content() : cache.embed(segments, model);
+            var embeddings = cache.embed(segments, model);
             store.addAll(embeddings, segments);
         }
     }

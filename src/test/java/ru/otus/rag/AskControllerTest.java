@@ -16,9 +16,9 @@ class AskControllerTest {
     @Test
     void acceptsAndReturnsUtf8PlainText() throws Exception {
         var service = mock(AnswerService.class);
-        when(service.answer("Что измеряют?", true)).thenReturn("Толщину");
+        when(service.answer("Что измеряют?")).thenReturn("Толщину");
         var mvc = MockMvcBuilders.standaloneSetup(new AskController(service)).build();
-        var result = mvc.perform(post("/ask?mode=grep")
+        var result = mvc.perform(post("/ask")
                         .contentType("text/plain;charset=UTF-8").content("Что измеряют?"))
                 .andExpect(request().asyncStarted()).andReturn();
         mvc.perform(asyncDispatch(result)).andExpect(status().isOk())

@@ -34,24 +34,20 @@ final class FollowUpSearch {
 
     private final ChatModel dependentPlanner;
 
-    FollowUpSearch(ChatModel planner) {
-        this(planner, null);
-    }
-
     FollowUpSearch(ChatModel planner, ChatModel dependentPlanner) {
         this.planner = planner;
         this.dependentPlanner = dependentPlanner;
     }
 
-    Search.Result expandDependent(Search search, Search.Result first, int limit, boolean grep, ObjectMapper mapper) {
-        if (dependentPlanner == null || grep || first.hits().isEmpty() || limit < 2) {
+    Search.Result expandDependent(Search search, Search.Result first, int limit, ObjectMapper mapper) {
+        if (first.hits().isEmpty() || limit < 2) {
             return first;
         }
         return DependentSearch.expand(search, first, limit, dependentPlanner, mapper);
     }
 
-    Kind kind(Search.Result result, boolean grep) {
-        if (planner == null || grep || result.hits().isEmpty()) {
+    Kind kind(Search.Result result) {
+        if (result.hits().isEmpty()) {
             return Kind.NONE;
         }
         String text = String.join("\n", result.questionParts());
@@ -72,7 +68,7 @@ final class FollowUpSearch {
             query = surname + " родилась родился";
             required = surname;
         }
-        var further = search.find(query, 24, false, required);
+        var further = search.find(query, 24, required);
         Map<Passage, Search.Hit> candidates = new LinkedHashMap<>();
         first.hits().stream().limit(2).forEach(hit -> add(candidates, hit));
         Set<String> secondaryFiles = new LinkedHashSet<>();

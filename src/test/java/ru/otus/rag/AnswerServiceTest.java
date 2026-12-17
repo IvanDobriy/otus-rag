@@ -22,11 +22,9 @@ class AnswerServiceTest {
         var mapper = new ObjectMapper();
         var model = mock(ChatModel.class);
         var path = temporary.resolve("queries.jsonl");
-        var settings = new RagApplication.Settings(temporary, temporary.resolve("index"), path,
-                Search.Ranking.BM25, true, 10, 1100, 1, "http://localhost:11434", "qwen3:4b-instruct");
-        var service = new AnswerService(new Search(List.of(), settings.ranking(), settings.stemming(), settings.questionBoost()),
-                model, new ModelUsageListener(), new QueryLog(mapper, path), settings, new FollowUpSearch(null), mapper, false, false);
-        assertEquals(AnswerService.NO_ANSWER, service.answer("Вопрос\nиз письма", false));
+        var service = new AnswerService(new Search(List.of(), mock(VectorIndex.class)),
+                model, new ModelUsageListener(), new QueryLog(mapper, path), new FollowUpSearch(model, model), mapper);
+        assertEquals(AnswerService.NO_ANSWER, service.answer("Вопрос\nиз письма"));
         verifyNoInteractions(model);
         var lines = Files.readAllLines(path);
         assertEquals(1, lines.size());
@@ -39,9 +37,9 @@ class AnswerServiceTest {
     @Test
     void retrievalScansMiddleOfLongQuestion() {
         var search = new Search(List.of(new DocumentIndex.Chunk("guide.md", "Сейф хранится в архиве.")),
-                Search.Ranking.BM25, true, 2);
+                mock(VectorIndex.class));
         String filler = "Обсуждалась очередная повестка. ".repeat(6000);
-        var result = search.find(filler + " Где хранится сейф? " + filler, 5, false);
+        var result = search.find(filler + " Где хранится сейф? " + filler, 5);
         assertEquals("guide.md", result.hits().getFirst().file());
         assertEquals(List.of("Где хранится сейф?"), result.questionParts());
     }

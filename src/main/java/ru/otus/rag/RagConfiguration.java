@@ -7,7 +7,6 @@ import dev.langchain4j.model.openai.OpenAiEmbeddingModel;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Map;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -15,40 +14,22 @@ import org.springframework.context.annotation.Configuration;
 class RagConfiguration {
     @Bean
     Search search(ObjectMapper mapper, RagApplication.Settings settings,
-                  RagApplication.EmbeddingSettings embedding,
-                  @Value("${rag.csv-labels}") boolean csvLabels,
-                  @Value("${rag.csv-aliases}") boolean csvAliases) throws IOException {
-        CsvAliasGenerator aliases = null;
-        String aliasKey = "";
-        if (settings.ranking().usesBm25() && csvLabels && csvAliases) {
-            aliases = new CsvAliasGenerator(mapper, chatBuilder(settings)
-                    .maxTokens(900)
-                    .timeout(Duration.ofSeconds(60))
-                    .responseFormat("json_object")
-                    .build());
-            aliasKey = CsvAliasGenerator.VERSION + ":" + settings.model();
-        }
-        var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), settings.chunkChars(),
-                aliases, aliasKey);
-        VectorIndex vectors = null;
-        if (settings.ranking() == Search.Ranking.EMBEDDING || settings.ranking().hybrid()) {
-            String endpoint = openAiUrl(embedding.baseUrl());
-            var model = OpenAiEmbeddingModel.builder()
-                    .baseUrl(endpoint)
-                    .apiKey("ollama")
-                    .modelName(embedding.model())
-                    .timeout(Duration.ofSeconds(60))
-                    .maxRetries(0)
-                    .build();
-            var cache = embedding.cache() ? new EmbeddingCache(mapper,
-                    settings.index().resolveSibling(settings.index().getFileName() + ".vectors.json"),
-                    endpoint, embedding.model()) : null;
-            vectors = new VectorIndex(chunks, model, embedding.minScore(), cache);
-            if (cache != null) {
-                cache.save();
-            }
-        }
-        return new Search(chunks, settings.ranking(), settings.stemming(), settings.questionBoost(), vectors, csvLabels);
+                  RagApplication.EmbeddingSettings embedding) throws IOException {
+        var chunks = DocumentIndex.load(mapper, settings.docs(), settings.index(), 1100);
+        String endpoint = openAiUrl(embedding.baseUrl());
+        var model = OpenAiEmbeddingModel.builder()
+                .baseUrl(endpoint)
+                .apiKey("ollama")
+                .modelName(embedding.model())
+                .timeout(Duration.ofSeconds(60))
+                .maxRetries(0)
+                .build();
+        var cache = new EmbeddingCache(mapper,
+                settings.index().resolveSibling(settings.index().getFileName() + ".vectors.json"),
+                endpoint, embedding.model());
+        var vectors = new VectorIndex(chunks, model, 0.55, cache);
+        cache.save();
+        return new Search(chunks, vectors);
     }
 
     @Bean
@@ -57,28 +38,16 @@ class RagConfiguration {
     }
 
     @Bean
-    FollowUpSearch followUpSearch(RagApplication.Settings settings, ModelUsageListener listener,
-                                  @Value("${rag.follow-up}") boolean enabled,
-                                  @Value("${rag.dependent-search}") boolean dependent) {
-        ChatModel planner = enabled && settings.ranking().usesBm25()
-                ? chatBuilder(settings).maxTokens(80).timeout(Duration.ofSeconds(20)).listeners(listener).build()
-                : null;
-        ChatModel dependentPlanner = dependent && settings.ranking().usesBm25()
-                ? chatBuilder(settings).maxTokens(220).timeout(Duration.ofSeconds(40))
-                        .responseFormat("json_object").listeners(listener).build()
-                : null;
-        return new FollowUpSearch(planner, dependentPlanner);
+    FollowUpSearch followUpSearch(RagApplication.Settings settings, ModelUsageListener listener) {
+        var planner = chatBuilder(settings).maxTokens(80).timeout(Duration.ofSeconds(20)).listeners(listener).build();
+        var dependent = chatBuilder(settings).maxTokens(220).timeout(Duration.ofSeconds(40))
+                .responseFormat("json_object").listeners(listener).build();
+        return new FollowUpSearch(planner, dependent);
     }
 
     @Bean
-    ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener,
-                       @Value("${rag.follow-up}") boolean followUp,
-                       @Value("${rag.dependent-search}") boolean dependent) {
-        int timeout = followUp && settings.ranking().usesBm25() ? 270 : 285;
-        if (dependent && settings.ranking().usesBm25()) {
-            timeout = 205;
-        }
-        return chatBuilder(settings).maxTokens(250).timeout(Duration.ofSeconds(timeout)).listeners(listener).build();
+    ChatModel chatModel(RagApplication.Settings settings, ModelUsageListener listener) {
+        return chatBuilder(settings).maxTokens(250).timeout(Duration.ofSeconds(205)).listeners(listener).build();
     }
 
     private static OpenAiChatModel.OpenAiChatModelBuilder chatBuilder(RagApplication.Settings settings) {

@@ -8,21 +8,8 @@ services:
     environment:
       LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
       LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
-      RAG_RANKING: ${RAG_RANKING:-hybrid}
       EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:11434/v1}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
-      EMBEDDING_MIN_SCORE: ${EMBEDDING_MIN_SCORE:-0.55}
-      EMBEDDING_CACHE: ${EMBEDDING_CACHE:-true}
-      RAG_CHECK_EVIDENCE: ${RAG_CHECK_EVIDENCE:-false}
-      RAG_ADAPTIVE_CONTEXT: ${RAG_ADAPTIVE_CONTEXT:-false}
-      RAG_FOLLOW_UP: ${RAG_FOLLOW_UP:-false}
-      RAG_DEPENDENT_SEARCH: ${RAG_DEPENDENT_SEARCH:-false}
-      RAG_CSV_ALIASES: ${RAG_CSV_ALIASES:-false}
-      RAG_CSV_LABELS: ${RAG_CSV_LABELS:-true}
-      RAG_STEMMING: ${RAG_STEMMING:-true}
-      RAG_MAX_RESULTS: ${RAG_MAX_RESULTS:-6}
-      RAG_QUESTION_BOOST: ${RAG_QUESTION_BOOST:-2.0}
-      RAG_CHUNK_CHARS: ${RAG_CHUNK_CHARS:-1100}
     volumes:
       - ./docs:/app/docs:ro
       - ./logs:/app/logs

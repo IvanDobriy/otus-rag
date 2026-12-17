@@ -27,7 +27,7 @@ class DependentSearchTest {
         var first = new Search.Result(List.of("дом пёс"), List.of("Какой адрес у дома, который приютил пса?"),
                 List.of(evidence));
         var search = mock(Search.class);
-        when(search.find("Зенит адрес", 6, false, "Зенит"))
+        when(search.find("Зенит адрес", 6, "Зенит"))
                 .thenReturn(new Search.Result(List.of("зенит адрес"), List.of(), List.of(address)));
 
         var result = DependentSearch.expand(search, first, 6, planner, new ObjectMapper());

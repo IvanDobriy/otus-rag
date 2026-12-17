@@ -8,21 +8,8 @@ rag:
   docs: ${DOCS_DIR:docs}
   index: ${INDEX_FILE:index/chunks.json}
   log: ${QUERY_LOG:logs/queries.jsonl}
-  ranking: ${RAG_RANKING:hybrid}
-  check-evidence: ${RAG_CHECK_EVIDENCE:false}
-  adaptive-context: ${RAG_ADAPTIVE_CONTEXT:false}
-  follow-up: ${RAG_FOLLOW_UP:false}
-  dependent-search: ${RAG_DEPENDENT_SEARCH:false}
-  csv-aliases: ${RAG_CSV_ALIASES:false}
-  csv-labels: ${RAG_CSV_LABELS:true}
-  stemming: ${RAG_STEMMING:true}
-  max-results: ${RAG_MAX_RESULTS:6}
-  question-boost: ${RAG_QUESTION_BOOST:2.0}
-  chunk-chars: ${RAG_CHUNK_CHARS:1100}
   base-url: ${LLM_BASE_URL:http://localhost:11434/v1}
   model: ${LLM_MODEL:qwen3:4b-instruct}
   embedding:
     base-url: ${EMBEDDING_BASE_URL:http://localhost:11434/v1}
     model: ${EMBEDDING_MODEL:bge-m3}
-    min-score: ${EMBEDDING_MIN_SCORE:0.55}
-    cache: ${EMBEDDING_CACHE:true}

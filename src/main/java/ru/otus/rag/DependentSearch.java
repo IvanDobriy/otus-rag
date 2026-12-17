@@ -44,7 +44,7 @@ final class DependentSearch {
         int remaining = MAX_ADDITIONAL_SEARCHES;
         if (clause.group(1).equalsIgnoreCase("где")) {
             String subquery = question.substring(clause.end()).strip();
-            var root = search.find(subquery, limit, false);
+            var root = search.find(subquery, limit);
             var candidates = new LinkedHashMap<Passage, Search.Hit>();
             root.hits().stream().limit(2).forEach(hit -> add(candidates, hit));
             first.hits().forEach(hit -> add(candidates, hit));
@@ -58,7 +58,7 @@ final class DependentSearch {
             if (step == null || !executed.add(step.query().toLowerCase(Locale.ROOT))) {
                 break;
             }
-            var further = search.find(step.query(), limit, false, step.anchor());
+            var further = search.find(step.query(), limit, step.anchor());
             var candidates = new LinkedHashMap<Passage, Search.Hit>();
             if (!further.hits().isEmpty()) {
                 if (step.evidence() != null) {

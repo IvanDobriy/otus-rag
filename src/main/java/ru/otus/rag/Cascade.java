@@ -8,7 +8,7 @@ final class Cascade {
 
     private Cascade() {}
 
-    static boolean confident(Search.Result result, boolean stemming) {
+    static boolean confident(Search.Result result) {
         if (result.hits().isEmpty() || result.graph().isEmpty() || result.stepHits().size() != 1
                 || result.questionParts().size() != 1) {
             return false;
@@ -20,8 +20,8 @@ final class Cascade {
         var first = result.hits().getFirst();
         var query = Search.terms(root.query(), false).counts().keySet().stream()
                 .filter(term -> !QUESTION_WORDS.contains(term)).toList();
-        var terms = Search.terms(String.join(" ", query), stemming).counts().keySet();
-        var document = Search.terms(first.text(), stemming).counts().keySet();
+        var terms = Search.terms(String.join(" ", query), true).counts().keySet();
+        var document = Search.terms(first.text(), true).counts().keySet();
         if (terms.size() < 2 || terms.stream().filter(document::contains).count() < 0.75 * terms.size()
                 || terms.stream().anyMatch(t -> t.chars().anyMatch(Character::isDigit) && !document.contains(t))) {
             return false;

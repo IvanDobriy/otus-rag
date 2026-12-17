@@ -69,8 +69,8 @@ class DocumentIndexTest {
         assertEquals(data, Files.readString(file));
         assertEquals(chunks, DocumentIndex.load(mapper, docs, cache, 200));
 
-        var search = new Search(chunks, Search.Ranking.BM25, true, 2, null, true);
-        var match = search.find("Сколько ночей отработано в 2016 году?", 1, false).hits().getFirst();
+        var search = new Search(chunks, org.mockito.Mockito.mock(VectorIndex.class));
+        var match = search.find("Сколько ночей отработано в 2016 году?", 1).hits().getFirst();
         assertEquals("table.csv", match.file());
         assertTrue(match.text().contains("2016,205"));
         assertTrue(match.text().contains(header));
