@@ -4,10 +4,13 @@ API на Java 25, Spring Boot 3.5 и LangChain4j. Принимает вопро�
 
 ## Запуск из свежего клона
 
-Установите Docker с Compose и Ollama. Ollama работает на хосте. На Linux запустите её на интерфейсе, доступном из Docker, с контекстом 16384. Если Ollama уже запущена как служба, задайте эти переменные в конфигурации службы и перезапустите её.
+> [AI-generated]
+
+Для Linux с локальным Docker Engine установите Docker Compose и Ollama. Контейнер использует сеть хоста. API доступен только на 127.0.0.1:8000, Ollama — на 127.0.0.1:11434. Если Ollama уже работает как служба, пропустите запуск второго процесса. Для ручного запуска с контекстом 16384 выполните
 
 ```bash
-OLLAMA_HOST=0.0.0.0 OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+OLLAMA_CONTEXT_LENGTH=16384 ollama serve
+
 ```
 
 В другом терминале из корня проекта:
@@ -33,7 +36,9 @@ ollama pull qwen3:8b
 LLM_MODEL=qwen3:8b docker compose up
 ```
 
-`LLM_BASE_URL` принимает адрес OpenAI-совместимой точки входа. Для прокси на хосте используйте `http://host.docker.internal:11500/v1`. При запуске Java вне Docker адрес по умолчанию — `http://localhost:11434/v1`.
+Для повторного запуска используйте `docker compose up`. Если образ уже собран и Docker Hub недоступен, выполните `docker compose up --no-build --pull never`.
+
+При запуске Java вне Docker можно задать `LLM_BASE_URL` для OpenAI-совместимого прокси. В Compose адреса обеих моделей заданы в `docker-compose.yml`.
 
 ```bash
 ./gradlew check bootJar

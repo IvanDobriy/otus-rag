@@ -1,14 +1,13 @@
 services:
   rag:
     build: .
-    ports:
-      - "8000:8000"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    network_mode: host
     environment:
-      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      SERVER_ADDRESS: 127.0.0.1
+      SERVER_PORT: "8000"
+      LLM_BASE_URL: http://127.0.0.1:11434/v1
       LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
-      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-http://host.docker.internal:11434/v1}
+      EMBEDDING_BASE_URL: http://127.0.0.1:11434/v1
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-bge-m3}
     volumes:
       - ./docs:/app/docs:ro

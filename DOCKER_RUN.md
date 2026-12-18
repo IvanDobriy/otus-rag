@@ -4,7 +4,7 @@
 
 Цель проверки — получить ответ от контейнера ветки `release` на порту **8000** и увидеть его в журнале. Java и Gradle работают внутри Docker. Ollama с моделями работает на компьютере.
 
-Ollama на этом компьютере принимает подключения только через 127.0.0.1. Поэтому для теста используется [compose.local-linux.yaml](compose.local-linux.yaml) вместе с основным [docker-compose.yml](docker-compose.yml). В режиме host контейнер использует сеть Linux-хоста. API привязан к 127.0.0.1, менять настройки доступа Ollama не нужно. Для Docker Desktop и удалённого Docker эта инструкция не проверялась.
+В [docker-compose.yml](docker-compose.yml) задано `network_mode: host`. В режиме host контейнер использует сеть Linux-хоста. API привязан к 127.0.0.1, менять настройки доступа Ollama не нужно. Для Docker Desktop и удалённого Docker эта инструкция не проверялась.
 
 ## 1. Проверьте окружение
 
@@ -20,7 +20,7 @@ ollama list
 ss -ltn 'sport = :8000'
 ```
 
-Ожидается ветка `release`, доступный Docker Engine и Docker Compose с поддержкой `!reset`. В выводе `ss` должна быть только шапка. Если порт занят, выберите свободный в `SERVER_PORT` дополнительного YAML и замените 8000 в командах ниже.
+Ожидается ветка `release`, доступный Docker Engine и Docker Compose. В выводе `ss` должна быть только шапка. Если порт занят, выберите свободный в `SERVER_PORT` в `docker-compose.yml` и замените 8000 в командах ниже.
 
 Нужны модели `qwen3:4b-instruct` и `bge-m3`. На этой машине обе уже установлены. Скачивайте только отсутствующие модели.
 
@@ -33,17 +33,14 @@ ollama pull bge-m3
 
 ## 2. Соберите и запустите контейнер
 
-Выполняйте следующие команды из корня проекта в одном терминале. Функция `rag_compose` выбирает отдельный проект Docker и оба файла конфигурации. В новом терминале определите её заново.
+Из корня проекта выполните
 
 ```bash
-rag_compose() {
-  docker compose -p simple-rag-check -f docker-compose.yml -f compose.local-linux.yaml "$@"
-}
 mkdir -p logs
-rag_compose config --quiet
-rag_compose up -d --build rag
-rag_compose ps
-rag_compose logs -f --tail=80 rag
+docker compose config --quiet
+docker compose up -d --build rag
+docker compose ps
+docker compose logs -f --tail=80 rag
 ```
 
 При первой сборке нужен интернет для загрузки образов, Gradle и зависимостей. Затем сервис читает корпус из `docs/` и создаёт векторный индекс. Первый запуск может занять несколько минут. Дождитесь строки `Started RagApplication`. Нажмите **Ctrl+C** для выхода из просмотра журнала. Контейнер продолжит работу.
@@ -78,11 +75,11 @@ curl -sS --max-time 310 \
 ## 4. Проверьте, как обработан запрос
 
 ```bash
-rag_compose ps
-tail -n 1 logs/docker-queries.jsonl | python3 -m json.tool --no-ensure-ascii
+docker compose ps
+tail -n 1 logs/queries.jsonl | python3 -m json.tool --no-ensure-ascii
 ```
 
-Для форматирования нужен Python 3. Без него используйте `tail -n 1 logs/docker-queries.jsonl`. Журнал контейнера отделён от обычного `logs/queries.jsonl`.
+Для форматирования нужен Python 3. Без него используйте `tail -n 1 logs/queries.jsonl`.
 
 - `graph` показывает шаги поиска, `embedding` — вызов векторного поиска.
 - `found` содержит выдачу, `retrieved_chunks` — фрагменты, переданные финальной модели.
@@ -90,24 +87,23 @@ tail -n 1 logs/docker-queries.jsonl | python3 -m json.tool --no-ensure-ascii
 - `answer` и `sources` показывают итоговый ответ и пути относительно `docs/`.
 - `refusal_reason` помогает разобрать отказ, `latency_ms` показывает время в миллисекундах.
 
-Для повторного вопроса выполните команду из шага 3 с другим текстом. После изменения корпуса выполните `rag_compose restart rag`. После изменения кода повторите `rag_compose up -d --build rag`.
+Для повторного вопроса выполните команду из шага 3 с другим текстом. После изменения корпуса выполните `docker compose restart rag`. После изменения кода повторите `docker compose up -d --build rag`.
 
 ## 5. Остановите проверку
 
 ```bash
-rag_compose down
+docker compose down
 ```
 
-Журнал и именованный том индекса сохранятся. Для повторного запуска того же образа используйте `rag_compose up -d rag`. Служба Ollama продолжит работать, а порт 8000 освободится.
+Журнал и именованный том индекса сохранятся. Для повторного запуска того же образа используйте `docker compose up -d rag`. Служба Ollama продолжит работать, а порт 8000 освободится.
 
 ## Если что-то пошло не так
 
 | Симптом | Что проверить |
 |---|---|
 | `permission denied` при обращении к Docker | Проверьте доступ пользователя к Docker командой `docker info`. Если служба остановлена, выполните `sudo systemctl start docker`. |
-| Compose не распознаёт `!reset` | Используйте установленный плагин `docker compose` вместо старого `docker-compose`. На этой машине конфигурация проверена с Compose v5.8.1. |
-| Ошибка сборки образа | Выполните `rag_compose --progress=plain build rag` и проверьте доступ к реестру образов и загрузкам Gradle. |
-| Контейнер завершился или порт не отвечает | Посмотрите `rag_compose ps -a` и `rag_compose logs --tail=150 rag`. Проверьте, что порт 8000 свободен и запуск завершён. |
+| Ошибка сборки образа | Выполните `docker compose --progress=plain build rag` и проверьте доступ к реестру образов и загрузкам Gradle. |
+| Контейнер завершился или порт не отвечает | Посмотрите `docker compose ps -a` и `docker compose logs --tail=150 rag`. Проверьте, что порт 8000 свободен и запуск завершён. |
 | Ошибка модели или HTTP 502 | Проверьте `ollama list`, `curl -fsS http://127.0.0.1:11434/api/tags` и `journalctl -u ollama -n 50 --no-pager`. |
 | Ответ обрезается или модель теряет факты | Сразу после запроса посмотрите `ollama ps`. В контрольных прогонах контекст Ollama составлял 16384 токена. Docker не меняет настройки службы на хосте. |
 | Получен отказ при HTTP 200 | Сравните `raw_answer`, `refusal_reason` и `retrieved_chunks`. Это отдельная проверка качества поиска и генерации. |
