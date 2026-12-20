@@ -10,7 +10,6 @@ import java.util.Set;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.regex.Pattern;
-import org.slf4j.LoggerFactory;
 
 final class FollowUpSearch {
     enum Kind { NONE, AGE_AT_EVENT, ROLE_AT_EVENT }
@@ -80,17 +79,13 @@ final class FollowUpSearch {
     }
 
     private String surname(String question) {
-        try {
-            String proposed = planner.chat(SystemMessage.from(REQUEST), UserMessage.from(question))
-                    .aiMessage().text().strip();
-            if (SURNAME.matcher(proposed).matches()
-                    && Pattern.compile("(?iuU)(?<!\\p{L})" + Pattern.quote(proposed) + "(?!\\p{L})")
-                    .matcher(question).find()
-                    && !proposed.toLowerCase(Locale.ROOT).equals("возраст")) {
-                return proposed;
-            }
-        } catch (RuntimeException error) {
-            LoggerFactory.getLogger(FollowUpSearch.class).warn("Follow-up entity extraction failed", error);
+        String proposed = ModelOutput.text(() -> planner.chat(
+                SystemMessage.from(REQUEST), UserMessage.from(question))).strip();
+        if (SURNAME.matcher(proposed).matches()
+                && Pattern.compile("(?iuU)(?<!\\p{L})" + Pattern.quote(proposed) + "(?!\\p{L})")
+                .matcher(question).find()
+                && !proposed.toLowerCase(Locale.ROOT).equals("возраст")) {
+            return proposed;
         }
         var initials = INITIALS.matcher(question);
         return initials.find() ? initials.group(1) : "";

@@ -113,14 +113,14 @@ class AnswerService {
             if (kind != FollowUpSearch.Kind.NONE) {
                 request.responseFormat(ResponseFormat.JSON);
             }
-            rawAnswer = model.chat(request.build()).aiMessage().text();
-            String generated = rawAnswer == null ? "" : rawAnswer.strip();
+            rawAnswer = ModelOutput.text(() -> model.chat(request.build()));
+            String generated = rawAnswer.strip();
             if (kind != FollowUpSearch.Kind.NONE) {
                 generated = LinkedEvidence.answer(mapper, kind, generated, context);
             }
-            if (generated.isBlank() || generated.startsWith(NO_ANSWER)) {
+            if (generated.startsWith(NO_ANSWER)) {
                 refusalReason = kind != FollowUpSearch.Kind.NONE ? "linked_evidence_missing"
-                        : generated.isBlank() ? "empty_answer" : "model_refusal";
+                        : "model_refusal";
                 answer = NO_ANSWER;
                 return answer;
             }
@@ -151,6 +151,9 @@ class AnswerService {
             answer = claim
                     + "\n\nИсточники\n- " + String.join("\n- ", sources);
             return answer;
+        } catch (ModelOutput.Failure error) {
+            refusalReason = error.getMessage();
+            throw error;
         } finally {
             log.append(new QueryLog.Entry(timestamp, question, queries, found, context, answer, sources,
                     listener.take(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start), graph,

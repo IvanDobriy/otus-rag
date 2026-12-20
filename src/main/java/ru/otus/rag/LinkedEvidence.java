@@ -1,6 +1,5 @@
 package ru.otus.rag;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.LocalDate;
@@ -49,12 +48,9 @@ final class LinkedEvidence {
     static String answer(ObjectMapper mapper, FollowUpSearch.Kind kind, String output,
                          List<QueryLog.Retrieved> context) {
         try {
-            JsonNode fields = mapper.readTree(output);
-            if (fields == null || !fields.isObject()) {
-                return AnswerService.NO_ANSWER;
-            }
+            JsonNode fields = ModelOutput.object(mapper, output);
             return kind == FollowUpSearch.Kind.AGE_AT_EVENT ? age(fields, context) : role(fields, context);
-        } catch (JsonProcessingException | DateTimeParseException error) {
+        } catch (DateTimeParseException error) {
             return AnswerService.NO_ANSWER;
         }
     }

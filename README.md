@@ -6,7 +6,7 @@ API на Java 25, Spring Boot 3.5 и LangChain4j. Принимает вопро�
 
 > [AI-generated]
 
-Для Linux с локальным Docker Engine установите Docker Compose и Ollama. Контейнер использует сеть хоста. API доступен только на 127.0.0.1:8000, Ollama — на 127.0.0.1:11434. Если Ollama уже работает как служба, пропустите запуск второго процесса. Для ручного запуска с контекстом 16384 выполните
+Установите Docker Compose и Ollama. API публикуется на 127.0.0.1:8000. Контейнер обращается к Ollama через host.docker.internal. В Linux обеспечьте доступ с Docker bridge к порту 11434. Если Ollama слушает только loopback, см. [инструкцию](DOCKER_RUN.md). Для ручного запуска Ollama с контекстом 16384 выполните
 
 ```bash
 OLLAMA_CONTEXT_LENGTH=16384 ollama serve
@@ -16,7 +16,7 @@ OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 В другом терминале из корня проекта:
 
 ```bash
-ollama pull qwen3:4b-instruct
+ollama pull qwen3:8b
 ollama pull bge-m3
 docker compose up --build
 ```
@@ -29,16 +29,9 @@ curl -fsS http://localhost:8000/ask \
 
 Можно также спросить «На какой высоте над Плоским морем находится обсерватория, где живёт кошка Абсцисса?» или «Когда запустили Периметр-1?». Длинное письмо можно передать как `--data-binary @letter.txt`.
 
-Для проверки по исходному заданию переключите модель:
-
-```bash
-ollama pull qwen3:8b
-LLM_MODEL=qwen3:8b docker compose up
-```
-
 Для повторного запуска используйте `docker compose up`. Если образ уже собран и Docker Hub недоступен, выполните `docker compose up --no-build --pull never`.
 
-При запуске Java вне Docker можно задать `LLM_BASE_URL` для OpenAI-совместимого прокси. В Compose адреса обеих моделей заданы в `docker-compose.yml`.
+При запуске Java вне Docker можно задать `LLM_BASE_URL` для OpenAI-совместимого прокси. Compose также читает `LLM_BASE_URL` и `EMBEDDING_BASE_URL` из окружения. Внутри контейнера localhost указывает на сам контейнер.
 
 ```bash
 ./gradlew check bootJar
@@ -51,7 +44,7 @@ java -jar build/libs/simple-rag.jar
 
 > [AI-generated]
 
-В ветке release приложение всегда использует каскад. Для запуска достаточно
+Приложение всегда использует каскад. Для запуска достаточно
 команд выше. Переключатели `RAG_*` и параметр `mode` удалены. Для подключения
 моделей задаются `LLM_BASE_URL`, `LLM_MODEL`, `EMBEDDING_BASE_URL` и
 `EMBEDDING_MODEL`. Пути для запуска без Docker задают `DOCS_DIR`, `INDEX_FILE`
@@ -105,6 +98,8 @@ java -jar build/libs/simple-rag.jar
 В журнале `raw_answer` хранит исходный ответ финальной модели до обработки,
 `refusal_reason` — код причины отказа или ошибки, `citation_repaired` — признак
 восстановления ссылки. Если финальная модель не вызывалась, исходного ответа нет.
+
+При пустом ответе, завершении по лимиту токенов, ошибке JSON или сбое вызова модели API возвращает HTTP 502. В журнале этим случаям соответствуют `model_empty`, `model_truncated`, `model_invalid_json` и `model_request_failed`. Для Ollama через /v1 приложение передаёт `reasoning_effort=none`.
 
 ## Проверка качества
 

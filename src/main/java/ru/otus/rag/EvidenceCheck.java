@@ -1,6 +1,5 @@
 package ru.otus.rag;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.langchain4j.data.message.SystemMessage;
 import dev.langchain4j.data.message.UserMessage;
@@ -31,7 +30,7 @@ final class EvidenceCheck {
                                            List<QueryLog.Retrieved> candidates) {
         var request = ChatRequest.builder().messages(SystemMessage.from(RULES), UserMessage.from(prompt))
                 .responseFormat(ResponseFormat.JSON).maxOutputTokens(96).build();
-        return parse(mapper, model.chat(request).aiMessage().text(), candidates);
+        return parse(mapper, ModelOutput.text(() -> model.chat(request)), candidates);
     }
 
     static List<QueryLog.Retrieved> resolve(List<List<Search.Hit>> steps,
@@ -63,27 +62,25 @@ final class EvidenceCheck {
     }
 
     static List<QueryLog.Retrieved> parse(ObjectMapper mapper, String json, List<QueryLog.Retrieved> candidates) {
-        try {
-            var result = mapper.readTree(json);
-            if (result == null || !result.path("sufficient").isBoolean() || !result.path("sufficient").booleanValue()
-                    || !result.path("sources").isArray()) {
-                return List.of();
-            }
-            var indices = new LinkedHashSet<Integer>();
-            for (var id : result.path("sources")) {
-                if (!id.isInt() || id.intValue() < 1 || id.intValue() > candidates.size()) {
-                    return List.of();
-                }
-                indices.add(id.intValue());
-            }
-            var selected = new ArrayList<QueryLog.Retrieved>();
-            for (int id : indices) {
-                var hit = candidates.get(id - 1);
-                selected.add(new QueryLog.Retrieved(hit.file(), hit.chunk_text(), hit.score(), selected.size() + 1));
-            }
-            return selected;
-        } catch (JsonProcessingException error) {
+        var result = ModelOutput.object(mapper, json);
+        if (!result.path("sufficient").isBoolean() || !result.path("sources").isArray()) {
+            throw new ModelOutput.Failure("model_invalid_json", null);
+        }
+        if (!result.path("sufficient").booleanValue()) {
             return List.of();
         }
+        var indices = new LinkedHashSet<Integer>();
+        for (var id : result.path("sources")) {
+            if (!id.isInt() || id.intValue() < 1 || id.intValue() > candidates.size()) {
+                return List.of();
+            }
+            indices.add(id.intValue());
+        }
+        var selected = new ArrayList<QueryLog.Retrieved>();
+        for (int id : indices) {
+            var hit = candidates.get(id - 1);
+            selected.add(new QueryLog.Retrieved(hit.file(), hit.chunk_text(), hit.score(), selected.size() + 1));
+        }
+        return selected;
     }
 }

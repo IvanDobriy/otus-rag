@@ -8,7 +8,6 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.regex.Pattern;
-import org.slf4j.LoggerFactory;
 
 final class DependentSearch {
     private static final int MAX_ADDITIONAL_SEARCHES = 2;
@@ -85,27 +84,23 @@ final class DependentSearch {
         for (int index = 0; index < result.hits().size(); index++) {
             input.append('[').append(index + 1).append("] ").append(result.hits().get(index).text()).append("\n");
         }
-        try {
-            var json = mapper.readTree(planner.chat(SystemMessage.from(REQUEST), UserMessage.from(input.toString()))
-                    .aiMessage().text().strip());
-            int source = json.path("source").asInt(-1);
-            String anchor = json.path("anchor").asText().strip();
-            String query = json.path("query").asText().strip();
-            String quote = json.path("quote").asText().strip();
-            if (source < 0 || source > result.hits().size() || anchor.isEmpty() || anchor.length() > 120
-                    || query.length() > 250 || quote.length() < 12 || !contains(query, anchor)
-                    || !contains(quote, anchor)) {
-                return null;
-            }
-            if (source == 0) {
-                return question.contains(quote) ? new Step(anchor, query, null) : null;
-            }
-            var evidence = result.hits().get(source - 1);
-            return evidence.text().contains(quote) ? new Step(anchor, query, evidence) : null;
-        } catch (RuntimeException | com.fasterxml.jackson.core.JsonProcessingException error) {
-            LoggerFactory.getLogger(DependentSearch.class).warn("Dependent search planning failed", error);
+        String output = ModelOutput.text(() -> planner.chat(
+                SystemMessage.from(REQUEST), UserMessage.from(input.toString())));
+        var json = ModelOutput.object(mapper, output);
+        int source = json.path("source").asInt(-1);
+        String anchor = json.path("anchor").asText().strip();
+        String query = json.path("query").asText().strip();
+        String quote = json.path("quote").asText().strip();
+        if (source < 0 || source > result.hits().size() || anchor.isEmpty() || anchor.length() > 120
+                || query.length() > 250 || quote.length() < 12 || !contains(query, anchor)
+                || !contains(quote, anchor)) {
             return null;
         }
+        if (source == 0) {
+            return question.contains(quote) ? new Step(anchor, query, null) : null;
+        }
+        var evidence = result.hits().get(source - 1);
+        return evidence.text().contains(quote) ? new Step(anchor, query, evidence) : null;
     }
 
     private static boolean contains(String text, String value) {

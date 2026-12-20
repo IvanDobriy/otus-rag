@@ -11,3 +11,11 @@ jobs:
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon check bootJar
+      - run: docker compose build rag
+      - name: Check Compose overrides and model
+        env:
+          LLM_BASE_URL: http://host.docker.internal:11500/v1
+        run: |
+          docker compose config --format json | jq -e '
+            .services.rag.environment |
+            .LLM_BASE_URL == env.LLM_BASE_URL and .LLM_MODEL == "qwen3:8b"'

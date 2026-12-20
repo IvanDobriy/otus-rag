@@ -39,8 +39,9 @@ class RagConfiguration {
 
     @Bean
     FollowUpSearch followUpSearch(RagApplication.Settings settings, ModelUsageListener listener) {
-        var planner = chatBuilder(settings).maxTokens(80).timeout(Duration.ofSeconds(20)).listeners(listener).build();
-        var dependent = chatBuilder(settings).maxTokens(220).timeout(Duration.ofSeconds(40))
+        var planningTimeout = Duration.ofSeconds(120);
+        var planner = chatBuilder(settings).maxTokens(80).timeout(planningTimeout).listeners(listener).build();
+        var dependent = chatBuilder(settings).maxTokens(220).timeout(planningTimeout)
                 .responseFormat("json_object").listeners(listener).build();
         return new FollowUpSearch(planner, dependent);
     }
@@ -57,7 +58,7 @@ class RagConfiguration {
                 .modelName(settings.model())
                 .temperature(0.0)
                 .maxRetries(0)
-                .customParameters(Map.of("think", false));
+                .customParameters(Map.of("reasoning_effort", "none"));
     }
 
     private static String openAiUrl(String baseUrl) {

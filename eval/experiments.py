@@ -97,7 +97,7 @@ if __name__ == "__main__":
     runner = commands.add_parser("run")
     runner.add_argument("variant", nargs="+", choices=["grep", "cascade"])
     runner.add_argument("--jar", type=Path, default=ROOT / "build/libs/simple-rag.jar")
-    runner.add_argument("--model", default="qwen3:4b-instruct")
+    runner.add_argument("--model", default="qwen3:8b")
     runner.add_argument("--ollama", default="http://localhost:11434")
     runner.add_argument("--proxy-port", type=int, default=11500)
     runner.add_argument("--app-port", type=int, default=8000)

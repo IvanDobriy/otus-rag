@@ -34,7 +34,7 @@ class EvidenceCheckTest {
 
     @Test
     void rejectsUnsupportedOrInvalidDecisions() {
-        for (String json : List.of("bad", "{}", "{\"sufficient\":false,\"sources\":[1]}",
+        for (String json : List.of("{\"sufficient\":false,\"sources\":[1]}",
                 "{\"sufficient\":true,\"sources\":[1,3]}", "{\"sufficient\":true,\"sources\":[]}")) {
             assertTrue(EvidenceCheck.parse(mapper, json, hits).isEmpty());
         }

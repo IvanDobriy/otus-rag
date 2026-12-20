@@ -1,0 +1,63 @@
+{
+ "name": "preflight",
+ "date": "2026-12-19 22:42",
+ "model": "qwen3:8b",
+ "baseline": false,
+ "questions": "questions.jsonl",
+ "summary": {
+  "correct": 100,
+  "search": 75,
+  "seconds": 66.8,
+  "tokens": 3632
+ },
+ "rows": [
+  {
+   "id": "Q1",
+   "type": "S",
+   "ok": true,
+   "search": 1.0,
+   "seconds": 40.8,
+   "question": "Кто и когда основал Институт плоской космологии?",
+   "expected": "Аркадий Никанорович Квадратов, 12 марта 1889 г., Нижний Отрезок",
+   "answer": "Аркадий Никанорович Квадратов основал Институт плоской космологии 12 марта 1889 года.\n\nИсточники\n- 04_persony/kvadratov_arkadiy_nikanorovich.md",
+   "logged": true,
+   "error": null
+  },
+  {
+   "id": "Q5",
+   "type": "O+D",
+   "ok": true,
+   "search": 0.0,
+   "seconds": 58.3,
+   "question": "Каково расстояние до Туманности Штрих?",
+   "expected": "2,30 Мпл (ПГ-0002). Не путать с Туманностью Штрих-Б (ПГ-0003, 2,80 Мпл); значение 2,5 Мпл из «Бюллетеня № 41» (1968) устарело",
+   "answer": "Расстояние до Туманности Штрих составляет 2,30 Мпл. В документе  указано значение 2,5 Мпл с погрешностью 0,3, но это устаревшая информация.\n\nИсточники\n- 01_obzor/vvedenie_v_ploskuyu_kosmologiyu.md\n- 07_dannye/konstanty_redakciya_1974.csv",
+   "logged": true,
+   "error": null
+  },
+  {
+   "id": "Q9",
+   "type": "M",
+   "ok": true,
+   "search": 1.0,
+   "seconds": 75.2,
+   "question": "Кто был директором ИПК в момент запуска Периметра-1 и в каком году он родился?",
+   "expected": "Борис Германович Эллипсов (директор 1998–2015), родился в 1947 г. Запуск состоялся 8 апреля 2011 г.",
+   "answer": "В этот период руководителем был Борис Германович Эллипсов. Год рождения — 1947. Событие произошло в 2011 году.\n\nИсточники\n- 08_specifikacii/direktora_instituta.md\n- 08_specifikacii/perimetr-1_pasport.md",
+   "logged": true,
+   "error": null
+  },
+  {
+   "id": "Q14",
+   "type": "T",
+   "ok": true,
+   "search": 1.0,
+   "seconds": 75.5,
+   "question": "Какова длительность одной экспозиции в обзоре ОБХОД-2, и сколько экспозиций делают на поле?",
+   "expected": "512 тиков, 3 экспозиции на поле (1 204 поля)",
+   "answer": "Длительность одной экспозиции в обзоре ОБХОД-2 составляет 512 тиков, а количество экспозиций на поле — три.\n\nИсточники\n- 05_nablyudeniya/zhurnal_kasatelnaya_2023.md\n- 06_protokoly/spor_cilindristy_i_listoviki.md",
+   "logged": true,
+   "error": null
+  }
+ ]
+}
