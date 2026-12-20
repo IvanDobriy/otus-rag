@@ -20,6 +20,7 @@ final class EmbeddingCache {
 
     record Snapshot(int schema, String endpoint, String model, Map<String, float[]> vectors) {}
 
+    private int generatedCount;
     private final ObjectMapper mapper;
     private final Path path;
     private final String endpoint;
@@ -62,9 +63,18 @@ final class EmbeddingCache {
             var embeddings = generated.iterator();
             for (String key : missing.keySet()) {
                 current.put(key, embeddings.next().vector());
+                generatedCount++;
             }
         }
         return keys.stream().map(key -> Embedding.from(current.get(key))).toList();
+    }
+
+    int generatedCount() {
+        return generatedCount;
+    }
+
+    int cachedCount() {
+        return current.size() - generatedCount;
     }
 
     void save() throws IOException {

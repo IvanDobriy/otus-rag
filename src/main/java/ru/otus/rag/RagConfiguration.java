@@ -12,6 +12,8 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 class RagConfiguration {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(RagConfiguration.class);
+
     @Bean
     Search search(ObjectMapper mapper, RagApplication.Settings settings,
                   RagApplication.EmbeddingSettings embedding) throws IOException {
@@ -24,11 +26,16 @@ class RagConfiguration {
                 .timeout(Duration.ofSeconds(60))
                 .maxRetries(0)
                 .build();
+        long started = System.nanoTime();
+        LOG.info("Эмбеддинги: начало построения индекса, модель {}, фрагментов {}", embedding.model(), chunks.size());
         var cache = new EmbeddingCache(mapper,
                 settings.index().resolveSibling(settings.index().getFileName() + ".vectors.json"),
                 endpoint, embedding.model());
         var vectors = new VectorIndex(chunks, model, 0.55, cache);
         cache.save();
+        LOG.info("Эмбеддинги: индекс готов, фрагментов {}, новых векторов {}, из кеша {}, время {} мс",
+                chunks.size(), cache.generatedCount(), cache.cachedCount(),
+                Duration.ofNanos(System.nanoTime() - started).toMillis());
         return new Search(chunks, vectors);
     }
 

@@ -17,6 +17,7 @@ import java.util.Set;
 import java.util.function.BiFunction;
 
 final class DocumentIndex {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(DocumentIndex.class);
     private static final Set<String> EXTENSIONS = Set.of("md", "txt", "csv", "json", "yaml", "yml");
     private static final int SCHEMA = 5;
 
@@ -98,16 +99,32 @@ final class DocumentIndex {
         if (previous != null && previous.schema() == SCHEMA && previous.chunkChars() == chunkChars) {
             old = previous.files();
         }
+        long started = System.nanoTime();
+        long total = files.keySet().stream().filter(name -> name.endsWith(".csv")).count();
+        LOG.info("CSV: начало индексации, файлов {}", total);
+        int processed = 0;
+        int reused = 0;
         Map<String, Entry> result = new LinkedHashMap<>();
         for (var file : files.entrySet()) {
             String hash = sha256(file.getValue());
             Entry cached = old.get(file.getKey());
-            if (cached == null || !hash.equals(cached.sha256())) {
+            boolean hit = cached != null && hash.equals(cached.sha256());
+            if (!hit) {
                 String text = new String(file.getValue(), StandardCharsets.UTF_8);
                 cached = new Entry(hash, prepare.apply(file.getKey(), text));
             }
             result.put(file.getKey(), cached);
+            if (file.getKey().endsWith(".csv")) {
+                processed++;
+                if (hit) {
+                    reused++;
+                }
+                LOG.info("CSV: обработано {}/{} — {} ({}), фрагментов {}", processed, total,
+                        file.getKey(), hit ? "из кеша" : "индексация", cached.chunks().size());
+            }
         }
+        LOG.info("CSV: индексация завершена, файлов {}, из кеша {}, время {} мс",
+                processed, reused, java.time.Duration.ofNanos(System.nanoTime() - started).toMillis());
         return new Snapshot(SCHEMA, chunkChars, result);
     }
 

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class VectorIndex {
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(VectorIndex.class);
     private static final int BATCH_SIZE = 16;
     private static final String FILE = "file";
 
@@ -25,6 +26,9 @@ final class VectorIndex {
                     .toList();
             var embeddings = cache.embed(segments, model);
             store.addAll(embeddings, segments);
+            int done = start + segments.size();
+            LOG.info("Эмбеддинги: обработано {}/{} фрагментов ({}%), новых векторов {}, из кеша {}",
+                    done, chunks.size(), done * 100L / chunks.size(), cache.generatedCount(), cache.cachedCount());
         }
     }
 
