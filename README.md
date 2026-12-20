@@ -6,20 +6,33 @@ API на Java 25, Spring Boot 3.5 и LangChain4j. Принимает вопро�
 
 > [AI-generated]
 
-Установите Docker Compose и Ollama. API публикуется на 127.0.0.1:8000. Контейнер обращается к Ollama через host.docker.internal. В Linux обеспечьте доступ с Docker bridge к порту 11434. Если Ollama слушает только loopback, см. [инструкцию](DOCKER_RUN.md). Для ручного запуска Ollama с контекстом 16384 выполните
+Нужны Docker Compose и доступный из контейнера сервер Ollama с моделями `qwen3:8b` (контекст 16384) и `bge-m3`. По умолчанию используется `host.docker.internal:11434`. Если Ollama уже работает на другой машине, укажите её адрес без схемы и пути.
+
+```bash
+OLLAMA_HOST=192.168.1.100:11434 docker compose up --build
+```
+
+Для постоянной настройки скопируйте [.env.example](.env.example) в `.env`, укажите свой `OLLAMA_HOST` и выполните `docker compose up --build`. На Linux с Ollama только на 127.0.0.1 см. [настройку сети хоста](DOCKER_RUN.md#локальная-ollama-на-linux). Если сервер уже настроен, перейдите к проверке API.
+
+### Установка моделей на сервере Ollama
+
+Для ручного запуска Ollama с контекстом 16384 выполните
 
 ```bash
 OLLAMA_CONTEXT_LENGTH=16384 ollama serve
 
 ```
 
-В другом терминале из корня проекта:
+В другом терминале на сервере Ollama загрузите модели.
 
 ```bash
 ollama pull qwen3:8b
 ollama pull bge-m3
-docker compose up --build
 ```
+
+### Проверка API
+
+После запуска приложения из корня проекта командой `docker compose up --build` дождитесь готовности индекса и выполните
 
 ```bash
 curl -fsS http://localhost:8000/ask \
@@ -31,7 +44,7 @@ curl -fsS http://localhost:8000/ask \
 
 Для повторного запуска используйте `docker compose up`. Если образ уже собран и Docker Hub недоступен, выполните `docker compose up --no-build --pull never`.
 
-При запуске Java вне Docker можно задать `LLM_BASE_URL` для OpenAI-совместимого прокси. Compose также читает `LLM_BASE_URL` и `EMBEDDING_BASE_URL` из окружения. Внутри контейнера localhost указывает на сам контейнер.
+При запуске Java вне Docker можно задать `LLM_BASE_URL` для OpenAI-совместимого прокси. Compose также читает `LLM_BASE_URL` и `EMBEDDING_BASE_URL` из окружения. В стандартной сети localhost указывает на контейнер, в локальном режиме Linux — на хост.
 
 ```bash
 ./gradlew check bootJar

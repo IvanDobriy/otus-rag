@@ -12,10 +12,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew --no-daemon check bootJar
       - run: docker compose build rag
-      - name: Check Compose overrides and model
-        env:
-          LLM_BASE_URL: http://host.docker.internal:11500/v1
+      - name: Check Compose defaults and Ollama overrides
         run: |
           docker compose config --format json | jq -e '
-            .services.rag.environment |
-            .LLM_BASE_URL == env.LLM_BASE_URL and .LLM_MODEL == "qwen3:8b"'
+            .services.rag | .network_mode == "bridge" and
+            .environment.LLM_MODEL == "qwen3:8b" and
+            .environment.LLM_BASE_URL == "http://host.docker.internal:11434/v1" and
+            .environment.EMBEDDING_BASE_URL == .environment.LLM_BASE_URL'
+          OLLAMA_HOST=ollama.example:12345 docker compose config --format json | jq -e '
+            .services.rag.environment | .LLM_BASE_URL == "http://ollama.example:12345/v1" and
+            .EMBEDDING_BASE_URL == .LLM_BASE_URL'
+          OLLAMA_HOST=ollama.example:12345 LLM_BASE_URL=http://host.docker.internal:11500/v1 \
+            docker compose config --format json | jq -e '
+              .services.rag.environment | .LLM_BASE_URL == "http://host.docker.internal:11500/v1" and
+              .EMBEDDING_BASE_URL == "http://ollama.example:12345/v1"'
+          OLLAMA_HOST=127.0.0.1:11434 RAG_NETWORK_MODE=host RAG_BIND_ADDRESS=127.0.0.1 \
+            EMBEDDING_BASE_URL=http://127.0.0.1:11438/v1 docker compose config --format json | jq -e '
+              .services.rag | .network_mode == "host" and .environment.SERVER_ADDRESS == "127.0.0.1" and
+              .environment.LLM_BASE_URL == "http://127.0.0.1:11434/v1" and
+              .environment.EMBEDDING_BASE_URL == "http://127.0.0.1:11438/v1"'

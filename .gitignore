@@ -9,3 +9,6 @@ __pycache__/
 /myRag/
 /rag/
 /project_rag_search-248024-6dca53.md
+
+# Local Docker Compose settings
+/.env

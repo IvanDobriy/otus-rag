@@ -4,38 +4,44 @@
 
 Понадобятся Docker Compose, работающая на хосте Ollama с контекстом 16384 и модели `qwen3:8b` и `bge-m3`. Для установки выполните команды из [README](README.md). При нехватке видеопамяти оставьте доступной оперативную память для вычислений на CPU. Холодный запуск и ответы могут занять больше времени.
 
-## Сеть
+## Адрес сервера
 
-На Docker Desktop используйте штатное имя host.docker.internal. В Linux Compose связывает его с host-gateway. Если Ollama слушает только 127.0.0.1, контейнеру нужен доступ через адрес моста. Можно запустить Ollama на адресе моста или временно перенаправить порт с помощью socat, не открывая Ollama для всей локальной сети.
-
-В Bash из корня проекта выполните следующие команды для стандартной сети Docker Engine. Убедитесь, что имя проекта свободно. Оставьте socat в отдельном терминале до конца проверки.
+В корне проекта используется один файл `docker-compose.yml`. Задайте адрес Ollama в виде `имя:порт` или `IP:порт` без схемы и пути. Compose подставит его в оба адреса вида `http://имя:порт/v1`. По умолчанию выбран `host.docker.internal:11434`. Docker Desktop обращается по этому имени к хосту. На Linux в режиме bridge сервер должен принимать соединения с моста Docker.
 
 ```bash
-export COMPOSE_PROJECT_NAME=ragcheck
-docker compose create
-gateway=$(docker network inspect bridge --format '{{(index .IPAM.Config 0).Gateway}}')
-subnet=$(docker network inspect ragcheck_default --format '{{(index .IPAM.Config 0).Subnet}}')
-socat TCP4-LISTEN:11434,bind="$gateway",range="$subnet",reuseaddr,fork TCP4:127.0.0.1:11434
+OLLAMA_HOST=192.168.1.100:11434 docker compose up --build
 ```
 
-Во втором терминале задайте то же имя проекта, если использовали команды выше. В обычной конфигурации достаточно выполнить из корня
+В PowerShell выполните `$env:OLLAMA_HOST = "192.168.1.100:11434"`, затем `docker compose up --build`. Для постоянной настройки создайте `.env` рядом с Compose по образцу [.env.example](.env.example). Переменные терминала имеют приоритет над одноимёнными значениями из файла. Проверьте итоговые адреса командой `docker compose config`.
 
-```bash
-docker compose up --build
+Полные URL в `LLM_BASE_URL` и `EMBEDDING_BASE_URL` независимо переопределяют общий адрес. Используйте их также для HTTPS. Задавайте только доверенные серверы, поскольку приложение отправляет им текст документов и вопросов.
+
+## Локальная Ollama на Linux
+
+Для Docker Engine на том же Linux-хосте, где Ollama слушает только loopback, укажите в `.env`
+
+```dotenv
+RAG_NETWORK_MODE=host
+RAG_BIND_ADDRESS=127.0.0.1
+OLLAMA_HOST=127.0.0.1:11434
 ```
+
+Режим host даёт контейнеру доступ к сети компьютера. Docker может предупредить, что публикация портов игнорируется. Приложение само слушает заданный порт на 127.0.0.1. При переходе на обычную сеть удалите обе настройки `RAG_*` из файла. Если раньше вы создавали ссылку `docker-compose.override.yml` на `compose.local-linux.yaml`, уберите эту ссылку.
+
+После настройки запустите `docker compose up --build`.
 
 API доступен на http://127.0.0.1:8000/ask. При занятом порте задайте APP_PORT=18000 и замените порт в клиенте. Проверьте пример из README и последнюю запись logs/queries.jsonl. На Linux файлы журнала могут принадлежать root.
 
 ## Проверка подсчёта токенов
 
-Запустите `python3 eval/proxy.py --model qwen3:8b` на хосте в доверенной сети. В Linux штатный прокси слушает все интерфейсы. Ограничьте входящие подключения брандмауэром. В другом терминале выполните
+Запустите `python3 eval/proxy.py --model qwen3:8b` на хосте в доверенной сети. В Linux штатный прокси слушает все интерфейсы. Ограничьте входящие подключения брандмауэром. Для локального режима Linux в другом терминале выполните
 
 ```bash
-LLM_BASE_URL=http://host.docker.internal:11500/v1 docker compose up -d --force-recreate
+LLM_BASE_URL=http://127.0.0.1:11500/v1 docker compose up -d --force-recreate
 python3 eval/run.py --name preflight --only Q1,Q10,Q23,Q26
 curl -fsS http://127.0.0.1:11500/_stats
 ```
 
-В PowerShell задайте `$env:LLM_BASE_URL = "http://host.docker.internal:11500/v1"` перед запуском Compose. Дождитесь готовности API до запуска оценщика. Убедитесь, что запросы и токены учтены. Адрес эмбеддингов задаётся независимо через EMBEDDING_BASE_URL. Завершите проверку командой `docker compose down` и остановите временные процессы.
+В стандартной сети замените 127.0.0.1 в LLM_BASE_URL на host.docker.internal. В PowerShell задайте `$env:LLM_BASE_URL = "http://host.docker.internal:11500/v1"` перед запуском Compose. Дождитесь готовности API до запуска оценщика. Убедитесь, что запросы и токены учтены. Адрес эмбеддингов задаётся независимо через EMBEDDING_BASE_URL. Завершите проверку командой `docker compose down` и остановите временные процессы.
 
 При переходе на локальный запуск Java используйте отдельный рабочий каталог или заранее создайте доступный для записи файл журнала до первого запуска контейнера командой `mkdir -p logs && touch logs/queries.jsonl`. Если журнал уже создан от root, сохраните его и выполняйте локальные эксперименты в другом клоне.
