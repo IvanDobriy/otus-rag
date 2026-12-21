@@ -18,7 +18,7 @@ OLLAMA_HOST=192.168.1.100:11434 docker compose up --build
 
 ## Локальная Ollama на Linux
 
-Для Docker Engine на том же Linux-хосте, где Ollama слушает только loopback, укажите в `.env`
+Для Docker Engine на том же Linux-хосте, где Ollama слушает только loopback, замените три активные сетевые настройки Windows в `.env` следующими строками
 
 ```dotenv
 RAG_NETWORK_MODE=host
@@ -38,7 +38,7 @@ API доступен на http://127.0.0.1:8000/ask. При занятом по�
 
 ```bash
 LLM_BASE_URL=http://127.0.0.1:11500/v1 docker compose up -d --force-recreate
-python3 eval/run.py --name preflight --only Q1,Q10,Q23,Q26
+python3 eval/run.py --name preflight --only Q1,Q6,Q10,Q11,Q22,Q23,Q25,Q26
 curl -fsS http://127.0.0.1:11500/_stats
 ```
 

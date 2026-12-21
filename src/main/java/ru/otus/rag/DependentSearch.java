@@ -33,7 +33,8 @@ final class DependentSearch {
 
     private DependentSearch() {}
 
-    static Search.Result expand(Search search, Search.Result first, int limit, ChatModel planner, ObjectMapper mapper) {
+    static Search.Result expand(Search search, Search.Result first, int limit, ChatModel planner, ObjectMapper mapper,
+                                java.util.List<QueryLog.StepError> errors) {
         String question = String.join("\n", first.questionParts());
         var clause = DEPENDENCY.matcher(question);
         if (!clause.find()) {
@@ -53,7 +54,13 @@ final class DependentSearch {
         var evidence = new LinkedHashMap<Passage, Search.Hit>();
         var executed = new HashSet<String>();
         for (int index = 0; index < remaining; index++) {
-            Step step = next(question, result, planner, mapper);
+            Step step;
+            try {
+                step = next(question, result, planner, mapper);
+            } catch (ModelOutput.Failure failure) {
+                errors.add(new QueryLog.StepError("planning", failure.getMessage()));
+                break;
+            }
             if (step == null || !executed.add(step.query().toLowerCase(Locale.ROOT))) {
                 break;
             }

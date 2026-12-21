@@ -38,11 +38,12 @@ final class FollowUpSearch {
         this.dependentPlanner = dependentPlanner;
     }
 
-    Search.Result expandDependent(Search search, Search.Result first, int limit, ObjectMapper mapper) {
+    Search.Result expandDependent(Search search, Search.Result first, int limit, ObjectMapper mapper,
+                                  java.util.List<QueryLog.StepError> errors) {
         if (first.hits().isEmpty() || limit < 2) {
             return first;
         }
-        return DependentSearch.expand(search, first, limit, dependentPlanner, mapper);
+        return DependentSearch.expand(search, first, limit, dependentPlanner, mapper, errors);
     }
 
     Kind kind(Search.Result result) {

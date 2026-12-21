@@ -30,7 +30,7 @@ class DependentSearchTest {
         when(search.find("Зенит адрес", 6, "Зенит"))
                 .thenReturn(new Search.Result(List.of("зенит адрес"), List.of(), List.of(address)));
 
-        var result = DependentSearch.expand(search, first, 6, planner, new ObjectMapper());
+        var result = DependentSearch.expand(search, first, 6, planner, new ObjectMapper(), new java.util.ArrayList<>());
         assertEquals(List.of(evidence, address), result.hits());
         assertEquals(List.of("дом пёс", "зенит адрес"), result.queries());
     }

@@ -14,6 +14,10 @@ jobs:
       - run: docker compose build rag
       - name: Check Compose defaults and Ollama overrides
         run: |
+          docker compose --env-file .env.example config --format json | jq -e '
+            .services.rag | .network_mode == "bridge" and .environment.SERVER_ADDRESS == "0.0.0.0" and
+            .environment.LLM_BASE_URL == "http://host.docker.internal:11434/v1" and
+            .environment.EMBEDDING_BASE_URL == .environment.LLM_BASE_URL'
           docker compose config --format json | jq -e '
             .services.rag | .network_mode == "bridge" and
             .environment.LLM_MODEL == "qwen3:8b" and
